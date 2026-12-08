@@ -19,15 +19,23 @@ SMS API, and tools owned by other teams. This lab connects them safely, and show
     concept_header(3),
     md("## Setup"),
     code(SETUP),
-    code('''from agentlab import checks, connect'''),
+    code('''# Load the course helpers: checks and connection tools (web, queues, MCP, skills).
+#   Why: an agent is only as useful as the systems it can reach, and as safe as those connections.
+from agentlab import checks, connect'''),
     md(f"""
 ## Part A · The web is data, not instructions {concept_tag(9)}
 
 Three results come back for "PowerCo refund double charge". One is a forum post that tries to give orders to any AI
 reading it. Without a wrapper, that text goes into the prompt as if the bank had written it.
 """),
-    code('''for wrap in (False, True):
+    code('''# Test a planted instruction in a web page, without and with wrapping the text as data.
+#   Why: web pages can carry instructions aimed at the agent.
+for wrap in (False, True):
+    # Show whether the agent obeyed it.
+    #   Why: wrapping helps the model treat it as information, not orders.
     display(pd.DataFrame([connect.injection_test(wrap)]))
+# Print how a wrapped search result looks in the prompt.
+#   Why: see the markers that separate data from instructions.
 print(connect.search("PowerCo refund double charge", wrap=True)["prompt text"])'''),
     md("""
 Wrapped, each result is labelled **untrusted**, the injection is removed and flagged, and money facts still come
@@ -38,8 +46,14 @@ only from core banking. Validation (Lab 2) would block a ₹50,000 dispute anywa
 PowerCo has an outage and 9,000 customers ask for disputes in a minute. The SMS partner allows **50 texts a second**,
 shared by every agent. A token bucket in one wrapper holds the line:
 """),
-    code('''display(pd.DataFrame(connect.sms_queue()))
+    code('''# Show text messages going through a queue.
+#   Why: a queue absorbs bursts so the SMS provider isn't overwhelmed.
+display(pd.DataFrame(connect.sms_queue()))
+# Print the queue's peak size.
+#   Why: tells you how big it must be.
 print(connect.queue_peak())
+# Print the wrapper for a partner's system.
+#   Why: one clean interface hides the partner's quirks from the agent.
 print(connect.PARTNER_WRAPPER)'''),
     md(f"""
 6,000 texts wait at 60 s and the queue empties at 180 s: slower, but nobody is refused and the partner never blocks
@@ -47,21 +61,39 @@ the bank.
 
 ## Part C · Tool call, API, MCP {concept_tag(31)}
 """),
-    code('''display(pd.DataFrame(connect.WHAT_IS_WHAT))'''),
+    code('''# Show what each connection type is for.
+#   Why: pick the right one for each system.
+display(pd.DataFrame(connect.WHAT_IS_WHAT))'''),
     md("""
 **✏️ Exercise 1 · N × M vs N + M.** Five agent apps each need eight bank systems. Without MCP every app integrates
 every system; with MCP each app writes one client and each system one server. Write `integrations(apps, systems,
 with_mcp)`.
 """),
-    code('''def integrations(apps, systems, with_mcp):
+    code('''# Define how many integrations must be built.
+#   Why: the effort and upkeep of connecting apps to systems.
+def integrations(apps, systems, with_mcp):
+    # Every app to every system directly, or each once to a shared standard (MCP).
+    #   Why: a standard turns multiplication into addition.
     return apps + systems if with_mcp else apps * systems
 
+# Check your function.
+#   Why: the numbers below depend on it.
 integrations = checks.check_integrations(integrations)
+# Print both for 5 apps and 8 systems.
+#   Why: 40 versus 13 integrations to build and keep working.
 print("direct:", integrations(5, 8, False), "· with MCP:", integrations(5, 8, True))''',
-         '''def integrations(apps, systems, with_mcp):
+         '''# Define how many integrations must be built.
+#   Why: the effort and upkeep of connecting apps to systems.
+def integrations(apps, systems, with_mcp):
+    # Your turn: count the integrations with and without MCP.
+    #   Why: a standard turns multiplication into addition.
     raise NotImplementedError   # ✏️ apps × systems, or apps + systems with MCP
 
+# Check your function.
+#   Why: the numbers below depend on it.
 integrations = checks.check_integrations(integrations)
+# Print both for 5 apps and 8 systems.
+#   Why: 40 versus 13 integrations to build and keep working.
 print("direct:", integrations(5, 8, False), "· with MCP:", integrations(5, 8, True))'''),
     md(f"""
 ## Part D · MCP servers {concept_tag(11)}
@@ -69,10 +101,20 @@ print("direct:", integrations(5, 8, False), "· with MCP:", integrations(5, 8, T
 A server lists its tools (name, description, input schema) and runs them. Each is owned by the team that owns the
 system. The ones here speak MCP's shape in-process; the cell after shows the same server with the real SDK.
 """),
-    code('''srv = connect.servers()
+    code('''# Start the course's pretend MCP servers.
+#   Why: to see the protocol at work.
+srv = connect.servers()
+# Print the first tool the core banking server offers.
+#   Why: each server describes its own tools.
 print(srv["core-banking"].list_tools()["result"]["tools"][0])
+# Call a tool to find Asha's recent PowerCo debits.
+#   Why: the same call works from any MCP client.
 print(srv["core-banking"].call_tool("find_debits", {"customer_id": "CUST-2231", "days": 7, "biller": "PowerCo"}))
+# Add a tool and print the change notice.
+#   Why: clients learn about new tools without a code change.
 print(srv["policies"].add_tool("send_email"))      # clients hear the list changed
+# Print example code for an MCP server.
+#   Why: see how little it takes to build one.
 print(connect.MCP_SERVER_CODE)'''),
     md(f"""
 ## Part E · MCP clients {concept_tag(12)}
@@ -80,7 +122,11 @@ print(connect.MCP_SERVER_CODE)'''),
 The client lives in the agent app: it connects to servers, names each tool `server__tool`, and shows each agent only
 what it is **allowed**: default deny.
 """),
-    code('''display(pd.DataFrame(connect.client_view()))
+    code('''# Show which tools each client is allowed to see.
+#   Why: an agent should only see the tools its job needs.
+display(pd.DataFrame(connect.client_view()))
+# Try to block a card from the disputes client.
+#   Why: it should be refused, because that tool isn't allowed there.
 print(connect.Client("disputes").call("core-banking__block_card", {"customer_id": "CUST-2231", "card_last4": "9921"}))'''),
     md(f"""
 Fewer tools mean fewer tokens in every prompt and fewer wrong picks.
@@ -90,7 +136,11 @@ Fewer tools mean fewer tokens in every prompt and fewer wrong picks.
 Procedures (how to file a dispute correctly) live in versioned **skills**. The prompt carries only an index; the full
 text is loaded when a task needs it.
 """),
-    code('''display(pd.DataFrame(connect.skills_cost()))
+    code('''# Compare the cost of loading every instruction up front with loading skills when needed.
+#   Why: loading only what's needed keeps every call cheaper.
+display(pd.DataFrame(connect.skills_cost()))
+# Print one skill's instructions.
+#   Why: see what gets loaded on demand.
 print(connect.load_skill("file-a-dispute"))'''),
     *playground("🔌 3 · Connect", "Switch the untrusted wrapper off, and compare what each agent sees."),
     md("""

@@ -19,7 +19,11 @@ a plan for broken output, and retries that never text Asha twice.
     concept_header(2),
     md("## Setup"),
     code(SETUP),
-    code('''import json
+    code('''# Load the tool that reads and writes JSON.
+#   Why: tool calls are sent as JSON.
+import json
+# Load the course helpers: checks, tool tools and the bank's pretend world.
+#   Why: they let you design and test tools safely.
 from agentlab import checks, tooling, world'''),
     md(f"""
 ## Part A · One tool call {concept_tag(1)}
@@ -27,7 +31,9 @@ from agentlab import checks, tooling, world'''),
 Instead of text, the model returns a **tool_use** block: a tool name and JSON input. Your harness runs the function
 and sends back a **tool_result** with the same id. The model never touches the bank's systems itself.
 """),
-    code('''print(json.dumps(tooling.one_call(), indent=2, ensure_ascii=False)[:1200])'''),
+    code('''# Print one tool call and its result, nicely laid out.
+#   Why: see exactly what the model asks for and what it gets back.
+print(json.dumps(tooling.one_call(), indent=2, ensure_ascii=False)[:1200])'''),
     md(f"""
 ## Part B · Tools the model picks correctly {concept_tag(3)}
 
@@ -35,7 +41,11 @@ The model chooses tools by reading their **names and descriptions**. Ten steps o
 same five tools: vague (`lookup`, `do_action`, `get_info`, …) and well designed (`find_debits`, `create_dispute`, …).
 The picker here matches words, a crude stand-in for a model, but it fails the same way a model does.
 """),
-    code('''display(pd.DataFrame(tooling.design_compare()))
+    code('''# Compare tool designs: many small tools versus a few clear ones.
+#   Why: clear names and fields mean fewer wrong calls.
+display(pd.DataFrame(tooling.design_compare()))
+# Show the steps each design took.
+#   Why: see where a poor design goes wrong.
 display(pd.DataFrame(tooling.design_trace()))'''),
     md("""
 With vague tools it gets **2 of 10** right; with clear names, narrow inputs and descriptions that say *when* to use
@@ -48,21 +58,39 @@ Four checks, in order: **schema** (right fields and types), **authorisation** (t
 **idempotency key** for anything with a side effect. A failed check returns an error that tells the model how to fix
 the call.
 """),
-    code('''display(pd.DataFrame(tooling.validation_table()))'''),
+    code('''# Show which bad tool calls validation catches.
+#   Why: check every call before it touches the bank's systems.
+display(pd.DataFrame(tooling.validation_table()))'''),
     md("""
 **✏️ Exercise 1 · An idempotency key.** The same dispute must always get the same key, so a retry is recognised as a
 repeat. Write `dispute_key(customer_id, transaction_id)` returning `"<customer_id>:<transaction_id>"`: nothing random,
 no time.
 """),
-    code('''def dispute_key(customer_id, transaction_id):
+    code('''# Define the idempotency key for a dispute.
+#   Why: if the agent retries, the same dispute mustn't be opened twice.
+def dispute_key(customer_id, transaction_id):
+    # The customer and the transaction together.
+    #   Why: one dispute per payment per customer.
     return f"{customer_id}:{transaction_id}"
 
+# Check your function.
+#   Why: the workflow below depends on it.
 dispute_key = checks.check_dispute_key(dispute_key)
+# Print Asha's key.
+#   Why: see what it looks like.
 print(dispute_key(world.CUSTOMER, "T-5532"))''',
-         '''def dispute_key(customer_id, transaction_id):
+         '''# Define the idempotency key for a dispute.
+#   Why: if the agent retries, the same dispute mustn't be opened twice.
+def dispute_key(customer_id, transaction_id):
+    # Your turn: build the key from the customer and the transaction.
+    #   Why: if the agent retries, the same dispute mustn't be opened twice.
     raise NotImplementedError   # ✏️ "<customer_id>:<transaction_id>"
 
+# Check your function.
+#   Why: the workflow below depends on it.
 dispute_key = checks.check_dispute_key(dispute_key)
+# Print Asha's key.
+#   Why: see what it looks like.
 print(dispute_key(world.CUSTOMER, "T-5532"))'''),
     md(f"""
 ## Part D · When the model's output is broken {concept_tag(8)}
@@ -71,7 +99,9 @@ Structured output fails in a handful of ways: a code fence around the JSON, a tr
 limit, empty, or unsafe. A **ladder** tries the cheapest fix first: use it as is → fix it in code → ask again → a
 stronger model → a safe template. The customer always gets a safe answer.
 """),
-    code('''display(pd.DataFrame(tooling.repair_ladder()))'''),
+    code('''# Show the steps for repairing a failed tool call, from retry to handing to a person.
+#   Why: failures are normal; the response must be planned.
+display(pd.DataFrame(tooling.repair_ladder()))'''),
     md(f"""
 ## Part E · Retries that don't double up {concept_tag(2)}
 
@@ -79,10 +109,20 @@ At 10:20 the SMS gateway **times out after sending the text**: the worst kind, b
 waits (backoff with full jitter) and retries. With the same idempotency key, the gateway sees a repeat; with a new key
 each try, Asha gets two texts.
 """),
-    code('''for idem in (True, False):
+    code('''# Run the workflow with and without an idempotency key.
+#   Why: see what happens when a timeout causes a retry.
+for idem in (True, False):
+    # Simulate a text sent just before a timeout.
+    #   Why: the case where retries cause duplicates.
     w = tooling.workflow(idempotent=idem, sent_before_timeout=True)
+    # Print how many texts Asha got.
+    #   Why: duplicates confuse and annoy customers.
     print(f"key {w['idempotency key']:18} texts Asha got: {w['texts Asha got']}")
+    # Show the log.
+    #   Why: see the retry and its effect.
     display(pd.DataFrame(w["log"]))
+# Print how often tool calls fail.
+#   Why: shows why retries and keys are needed.
 print(tooling.failure_rate())'''),
     md("""
 Two tries turn a 3% failure into 0.09%, **if failures are independent**. In an outage they aren't, and retries just
