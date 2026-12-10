@@ -1,5 +1,5 @@
-"""Lab 6 · Recall: long-term memory (Agents 19), cold start (41), memory retrieval (22), time-aware memory (39),
-conversation history search (40)."""
+"""Lab 6 · Recall: long-term memory (Agents 23), cold start (24), memory retrieval (25), time-aware memory (26),
+conversation history search (27)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "06_recall"
@@ -22,7 +22,7 @@ memories that are still true.
     code('''from agentlab import checks, memory, world
 # What: Load the course helpers: checks, memory tools and the bank's pretend world. Why: memory lets the agent remember customers between conversations.'''),
     md(f"""
-## Part A · What it knows about Asha {concept_tag(19)}
+## Part A · What it knows about Asha {concept_tag(23)}
 
 23 memories, each with a kind (fact, preference, event), an importance, and when it was true. In production these
 are rows in Postgres with pgvector, and every query filters to one user.
@@ -30,7 +30,7 @@ are rows in Postgres with pgvector, and every query filters to one user.
     code('''display(pd.DataFrame(memory.MEMORIES)[["id", "text", "kind", "importance", "created", "valid_until"]])
 # What: Show everything remembered about Asha: text, kind, importance, when it was saved and until when it's valid. Why: memories must be relevant, current and allowed to expire.'''),
     md(f"""
-## Part B · The three that matter {concept_tag(22)}
+## Part B · The three that matter {concept_tag(25)}
 
 Score = **0.6 × relevance + 0.2 × freshness + 0.2 × importance**, where freshness halves every 180 days.
 """),
@@ -64,7 +64,7 @@ print(memory_score(0.71, 0, 0.97), "· freshness after 264 days:", round(0.5 ** 
 display(pd.DataFrame(memory.recall_at_k()))
 # What: Show how often the right memory is found in the top k. Why: a memory that isn't found can't help.'''),
     md(f"""
-## Part C · Only what's still true {concept_tag(39)}
+## Part C · Only what's still true {concept_tag(26)}
 
 Each memory has **valid_from** and **valid_until**. Filter by validity *before* scoring, so the model never sees an
 address she left in June.
@@ -72,7 +72,7 @@ address she left in June.
     code('''display(pd.DataFrame(memory.time_aware_demo()))
 # What: Show a memory that has expired being left out. Why: an out-of-date fact (an old address, a closed card) is worse than none.'''),
     md(f"""
-## Part D · A customer it has never met {concept_tag(41)}
+## Part D · A customer it has never met {concept_tag(24)}
 
 No memories: fall back to layered defaults, and ask **one** useful question at the end of the task, not ten at the
 start.
@@ -82,7 +82,7 @@ start.
 print(memory.cold_start(world.ASHA))
 # What: Print what the agent knows about Asha on a first visit (cold start). Why: it must work well without memories too.'''),
     md(f"""
-## Part E · Searching past conversations {concept_tag(40)}
+## Part E · Searching past conversations {concept_tag(27)}
 
 Memories are short facts; sometimes the agent needs the **conversation** itself ("how did the last refund go?").
 Keyword search and meaning search each rank the past chats; **reciprocal rank fusion** combines them.

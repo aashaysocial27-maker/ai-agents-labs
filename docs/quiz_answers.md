@@ -47,7 +47,7 @@
 ## Lab 4
 
 1. Asha's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?
-   **b) Each turn re-sends the stable start of the prompt; cached input costs a tenth**. 21,000 input tokens, 80 % of them the same prefix each turn. LLM 10's prompt caching does the saving.
+   **b) Each turn re-sends the stable start of the prompt; cached input costs a tenth**. 21,000 input tokens, 80 % of them the same prefix each turn. LLM 17's prompt caching does the saving.
 
 2. The 3 lookups take 0.4, 0.6 and 1.5 s. How long in parallel?
    **a) 1.5 s (the slowest)**. Independent steps run together; you wait for the slowest. One after another: 2.5 s.

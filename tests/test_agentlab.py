@@ -17,10 +17,10 @@ from agentlab import (agent, bridge, capstone, checks, concepts, connect, contex
 def test_concepts_and_back_links():
     concepts.check()
     assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 44))
-    new_in_track = {12, 13, 15, 21, 31, 33, 38, 41, 43}
+    new_in_track = {12, 39, 42, 31, 10, 40, 28, 24, 43}
     for i in range(1, 44):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
-    box = concepts.back_box(4, 16)
+    box = concepts.back_box(14, 20)
     assert "From earlier tracks" in box and "colab.research.google.com" in box
     assert concepts.back_box(12) == ""          # nothing earlier: no box, no re-teaching
 
@@ -34,7 +34,7 @@ def test_back_links_point_only_at_earlier_tracks():
 
 
 def test_prompt_caching_links_to_the_right_llm_concept():
-    assert concepts.earlier("LLM", 10)["label"] == "LLM 10 · Prompt caching"
+    assert concepts.earlier("LLM", 17)["label"] == "LLM 17 · Prompt caching"
 
 
 def test_quiz():
@@ -87,7 +87,7 @@ def test_injection_is_wrapped_and_mcp_counts():
     assert c.call("core-banking__block_card", {})["isError"]
 
 
-# ------------------------------------------------------------------ Step 4 · the loop
+# ------------------------------------------------------------------ Step 14 · the loop
 def test_full_harness_finishes_the_task():
     r = agent.run()
     g = agent.goal_check(r)

@@ -1,4 +1,4 @@
-"""Lab 5 · Context: context engineering (Agents 16), short-term memory (18), context compaction (17)."""
+"""Lab 5 · Context: context engineering (Agents 20), short-term memory (21), context compaction (22)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "05_context"
@@ -21,7 +21,7 @@ thread tidy, and compacts a long task without losing what it must remember.
     code('''from agentlab import checks, context
 # What: Load the course helpers: checks and context tools. Why: what the agent sees on each turn decides both quality and cost.'''),
     md(f"""
-## Part A · What goes in, in what order {concept_tag(16)}
+## Part A · What goes in, in what order {concept_tag(20)}
 
 Every part that *could* go in, with a priority (0 = must keep) and whether it is the same every turn (**stable**).
 """),
@@ -66,7 +66,7 @@ display(pd.DataFrame(context.compare_orders()))
 about eight times as much per turn. Of the two budgeted windows, only the stable-first order gets a cacheable
 prefix.
 
-## Part B · The task's own thread """ + concept_tag(18) + """
+## Part B · The task's own thread """ + concept_tag(21) + """
 
 Short-term memory is this task's working state, kept for 24 hours. Old, bulky tool results are replaced by a
 one-line note once they're 3 turns old; the ids stay.
@@ -77,7 +77,7 @@ display(pd.DataFrame({"turn": range(1, 7),
                       "cleared after 3 turns": [r["thread tokens"] for r in context.thread(clear_after=3)]}))
 # What: Show the conversation size per turn, kept in full versus cleared after 3 turns. Why: clearing old tool results stops the prompt growing without limit.'''),
     md(f"""
-## Part C · A long task: compaction {concept_tag(17)}
+## Part C · A long task: compaction {concept_tag(22)}
 
 Sharma Traders (a Business customer) asks HelpDesk to check 60 supplier payments and dispute the duplicates. Each
 step's notes are bulky. When the window passes 70% of the budget, older steps are replaced by a **summary** and the

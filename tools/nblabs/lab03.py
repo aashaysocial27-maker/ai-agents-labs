@@ -1,5 +1,5 @@
-"""Lab 3 · Connect: web search (Agents 9), external APIs (10), MCP vs API vs tool call (31), MCP servers (11), MCP
-clients (12), agent skills (32)."""
+"""Lab 3 · Connect: web search (Agents 8), external APIs (9), MCP vs API vs tool call (10), MCP servers (11), MCP
+clients (12), agent skills (13)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "03_connect"
@@ -22,7 +22,7 @@ SMS API, and tools owned by other teams. This lab connects them safely, and show
     code('''from agentlab import checks, connect
 # What: Load the course helpers: checks and connection tools (web, queues, MCP, skills). Why: an agent is only as useful as the systems it can reach, and as safe as those connections.'''),
     md(f"""
-## Part A · The web is data, not instructions {concept_tag(9)}
+## Part A · The web is data, not instructions {concept_tag(8)}
 
 Three results come back for "PowerCo refund double charge". One is a forum post that tries to give orders to any AI
 reading it. Without a wrapper, that text goes into the prompt as if the bank had written it.
@@ -37,7 +37,7 @@ print(connect.search("PowerCo refund double charge", wrap=True)["prompt text"])
 Wrapped, each result is labelled **untrusted**, the injection is removed and flagged, and money facts still come
 only from core banking. Validation (Lab 2) would block a ₹50,000 dispute anyway: two layers, not one.
 
-## Part B · A partner's API """ + concept_tag(10) + """
+## Part B · A partner's API """ + concept_tag(9) + """
 
 PowerCo has an outage and 9,000 customers ask for disputes in a minute. The SMS partner allows **50 texts a second**,
 shared by every agent. A token bucket in one wrapper holds the line:
@@ -51,7 +51,7 @@ print(connect.PARTNER_WRAPPER)
 6,000 texts wait at 60 s and the queue empties at 180 s: slower, but nobody is refused and the partner never blocks
 the bank.
 
-## Part C · Tool call, API, MCP {concept_tag(31)}
+## Part C · Tool call, API, MCP {concept_tag(10)}
 """),
     code('''display(pd.DataFrame(connect.WHAT_IS_WHAT))
 # What: Show what each connection type is for. Why: pick the right one for each system.'''),
@@ -106,7 +106,7 @@ print(connect.Client("disputes").call("core-banking__block_card", {"customer_id"
     md(f"""
 Fewer tools mean fewer tokens in every prompt and fewer wrong picks.
 
-## Part F · Skills: know-how loaded when needed {concept_tag(32)}
+## Part F · Skills: know-how loaded when needed {concept_tag(13)}
 
 Procedures (how to file a dispute correctly) live in versioned **skills**. The prompt carries only an index; the full
 text is loaded when a task needs it.

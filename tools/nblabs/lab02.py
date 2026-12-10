@@ -1,5 +1,5 @@
-"""Lab 2 · Use tools: tool calling (Agents 1), tool design (3), validation (30), fallback for bad model output (8),
-tool execution workflows (2)."""
+"""Lab 2 · Use tools: tool calling (Agents 3), tool design (4), validation (5), fallback for bad model output (6),
+tool execution workflows (7)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "02_use_tools"
@@ -23,7 +23,7 @@ a plan for broken output, and retries that never text Asha twice.
 from agentlab import checks, tooling, world
 # What: Load the course helpers: checks, tool tools and the bank's pretend world. Why: they let you design and test tools safely.'''),
     md(f"""
-## Part A · One tool call {concept_tag(1)}
+## Part A · One tool call {concept_tag(3)}
 
 Instead of text, the model returns a **tool_use** block: a tool name and JSON input. Your harness runs the function
 and sends back a **tool_result** with the same id. The model never touches the bank's systems itself.
@@ -31,7 +31,7 @@ and sends back a **tool_result** with the same id. The model never touches the b
     code('''print(json.dumps(tooling.one_call(), indent=2, ensure_ascii=False)[:1200])
 # What: Print one tool call and its result, nicely laid out. Why: see exactly what the model asks for and what it gets back.'''),
     md(f"""
-## Part B · Tools the model picks correctly {concept_tag(3)}
+## Part B · Tools the model picks correctly {concept_tag(4)}
 
 The model chooses tools by reading their **names and descriptions**. Ten steps of Asha's task, and two sets of the
 same five tools: vague (`lookup`, `do_action`, `get_info`, …) and well designed (`find_debits`, `create_dispute`, …).
@@ -45,7 +45,7 @@ display(pd.DataFrame(tooling.design_trace()))
 With vague tools it gets **2 of 10** right; with clear names, narrow inputs and descriptions that say *when* to use
 the tool, **10 of 10**. Review tools like an API: they are one.
 
-## Part C · Check every call before it runs """ + concept_tag(30) + """
+## Part C · Check every call before it runs """ + concept_tag(5) + """
 
 Four checks, in order: **schema** (right fields and types), **authorisation** (this session's customer only),
 **business rules** (e.g. dispute the *later* of two duplicates; nothing over ₹5,000 without a person), and an
@@ -76,7 +76,7 @@ dispute_key = checks.check_dispute_key(dispute_key)
 # What: Check your function. Why: the workflow below depends on it.
 print(dispute_key(world.CUSTOMER, "T-5532"))   # What: Print Asha's key. Why: see what it looks like.'''),
     md(f"""
-## Part D · When the model's output is broken {concept_tag(8)}
+## Part D · When the model's output is broken {concept_tag(6)}
 
 Structured output fails in a handful of ways: a code fence around the JSON, a trailing comma, cut off at the token
 limit, empty, or unsafe. A **ladder** tries the cheapest fix first: use it as is → fix it in code → ask again → a
@@ -85,7 +85,7 @@ stronger model → a safe template. The customer always gets a safe answer.
     code('''display(pd.DataFrame(tooling.repair_ladder()))
 # What: Show the steps for repairing a failed tool call, from retry to handing to a person. Why: failures are normal; the response must be planned.'''),
     md(f"""
-## Part E · Retries that don't double up {concept_tag(2)}
+## Part E · Retries that don't double up {concept_tag(7)}
 
 At 10:20 the SMS gateway **times out after sending the text**: the worst kind, because the harness can't tell. It
 waits (backoff with full jitter) and retries. With the same idempotency key, the gateway sees a repeat; with a new key

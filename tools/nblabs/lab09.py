@@ -1,5 +1,5 @@
-"""Lab 9 · Production: harness engineering (Agents 35), LangGraph (13), OpenAI Agents SDK (33), state and checkpoints
-(14), human in the loop (15), checkpoint pruning (43)."""
+"""Lab 9 · Production: harness engineering (Agents 38), LangGraph (39), OpenAI Agents SDK (40), state and checkpoints
+(14), human in the loop (42), checkpoint pruning (43)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "09_production"
@@ -22,7 +22,7 @@ filling the disk.
     code('''from agentlab import checks, production as P
 # What: Load the course helpers: checks and production tools. Why: this lab is about running agents reliably for real customers.'''),
     md(f"""
-## Part A · The harness is the product {concept_tag(35)}
+## Part A · The harness is the product {concept_tag(38)}
 
 Same task, same model: switch one harness part off at a time and check the result **in code**.
 """),
@@ -73,7 +73,7 @@ print("tasks for ±1.3 points:", P.tasks_needed(0.85, 0.0126))
     code('''print(P.paired(3, 4))
 # What: Print a paired comparison of two versions on the same tasks. Why: comparing on the same tasks needs far fewer runs to spot a real difference.'''),
     md(f"""
-## Part B · A graph with checkpoints {concept_tag(13, 14)}
+## Part B · A graph with checkpoints {concept_tag(39, 41)}
 
 Asha's task as a graph: understand → plan → act (looping over the plan) → notify → reflect → reply. After every node
 the state is saved. Then the worker **dies right after sending the SMS**, before saving.
@@ -90,7 +90,7 @@ Resuming re-runs one node; rerunning with keys is correct but repeats 9 nodes; r
 second dispute and sends a second text. Exactly-once doesn't survive a crash: **at-least-once plus idempotent side
 effects** does.
 
-## Part C · Waiting for a person """ + concept_tag(15) + """
+## Part C · Waiting for a person """ + concept_tag(42) + """
 
 A ₹7,800 duplicate is above the ₹5,000 limit. The graph pauses before `create_dispute`, saves its state, and waits.
 Priya, a disputes officer, decides hours later, on any worker: the run resumes from the checkpoint.
@@ -106,7 +106,7 @@ display(pd.DataFrame(P.threshold()))
 Where to set the threshold: review when the expected loss of not reviewing (amount × the agent's error rate) is more
 than a review costs (about ₹30 of staff time).
 
-## Part D · Frameworks {concept_tag(13, 33)}
+## Part D · Frameworks {concept_tag(39, 40)}
 
 What you'd otherwise build yourself. The code below isn't run here; it's the same design in each framework.
 """),

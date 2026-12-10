@@ -66,7 +66,7 @@ QUIZ = {
         ("Asha's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?",
          ["The cache makes answers shorter", "Each turn re-sends the stable start of the prompt; cached input "
           "costs a tenth", "The cache skips turns", "Output is cheaper"], "b",
-         "21,000 input tokens, 80 % of them the same prefix each turn. LLM 10's prompt caching does the saving."),
+         "21,000 input tokens, 80 % of them the same prefix each turn. LLM 17's prompt caching does the saving."),
         ("The 3 lookups take 0.4, 0.6 and 1.5 s. How long in parallel?",
          ["2.5 s", "1.5 s (the slowest)", "0.4 s", "0.83 s"], "b",
          "Independent steps run together; you wait for the slowest. One after another: 2.5 s."),

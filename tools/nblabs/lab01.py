@@ -1,4 +1,4 @@
-"""Lab 1 · Understand: intent classification (Agents 7) and skipping the LLM when you can (29)."""
+"""Lab 1 · Understand: intent classification (Agents 1) and skipping the LLM when you can (2)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "01_understand"
@@ -21,7 +21,7 @@ the agent is the most expensive way to be slow.
     code('''from agentlab import checks, understand, world
 # What: Load the course helpers: checks, message understanding and the bank's pretend world. Why: an agent must first understand what the customer wants.'''),
     md(f"""
-## Part A · What does she want? {concept_tag(7)}
+## Part A · What does she want? {concept_tag(1)}
 
 A small, fast classifier (here: keyword evidence and a softmax; in production a fine-tuned small model, about 20 ms)
 gives an **intent**, a **confidence**, and the **slots** the next step needs (biller, amount, date).
@@ -37,7 +37,7 @@ Three bands decide what happens next: **act** at 0.85 or more, **confirm** with 
     code('''display(pd.DataFrame(understand.BANDS))
 # What: Show the confidence bands and what to do in each. Why: act when sure, ask when unsure, hand to a person when lost.'''),
     md(f"""
-## Part B · Is 0.9 really 0.9? {concept_tag(7)}
+## Part B · Is 0.9 really 0.9? {concept_tag(1)}
 
 Thresholds only work if the confidence is **honest**: of the messages scored 0.9, about 90% should be right. Raw
 classifiers are usually over-confident. **Temperature scaling** divides the scores by one number fitted on test data;
@@ -51,7 +51,7 @@ print("Fitted temperature:", understand.fit_temperature())
 On 48 test messages, accuracy is the same (90%) but the **expected calibration error** falls from about 0.10 to
 under 0.01, and wrong *actions* (acting on a wrong intent at ≥ 0.85) fall from 4 to 1.
 
-## Part C · Skip the LLM when you can """ + concept_tag(29) + """
+## Part C · Skip the LLM when you can """ + concept_tag(2) + """
 
 Each intent has a path: **code** (an API and a template), **one model call**, the **agent**, or a **clarifying
 question**. The route table comes from offline evals: the cheapest path that's good enough for that intent.

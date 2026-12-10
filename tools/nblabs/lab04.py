@@ -1,5 +1,5 @@
-"""Lab 4 · Loop & plan: the agent loop (Agents 4), ReAct (5), planning (23), parallel steps (28), reflection (24),
-stop conditions (6)."""
+"""Lab 4 · Loop & plan: the agent loop (Agents 14), ReAct (15), planning (16), parallel steps (17), reflection (18),
+stop conditions (19)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "04_loop_and_plan"
@@ -26,7 +26,7 @@ can't keep the loop going forever.
 MODEL = "offline"      # ✏️ with a Claude key, try "haiku" or "sonnet": Claude picks the tools, the harness checks them
 # What: Choose who drives the agent: the offline demo, or a Claude model with a key. Why: the harness checks every tool call either way.'''),
     md(f"""
-## Part A · The loop {concept_tag(4, 5)}
+## Part A · The loop {concept_tag(14, 15)}
 
 Each turn the model writes a one-sentence **thought**, asks for one or more tools (**act**), and reads the results
 (**observe**): the ReAct pattern. The harness runs the tools, validates them (Lab 2) and keeps count.
@@ -77,7 +77,7 @@ print(f"cached: {loop_cost(21_000, 0.8, 800)}¢ · no cache: {loop_cost(21_000, 
 Total input grows with the **square** of the turns: 20 turns cost about seven times what 6 do. Fewer turns is the
 biggest saving, and that's what planning and parallel steps buy.
 
-## Part C · Plan, then run independent steps together """ + concept_tag(23, 28) + """
+## Part C · Plan, then run independent steps together """ + concept_tag(16, 17) + """
 
 A plan is a small graph: which step needs which. Steps that don't depend on each other run at the same time; the
 task takes as long as its **critical path**.
@@ -93,7 +93,7 @@ print(agent.parallel_time())   # What: Print the time if independent steps run i
     print(f"parallel lookups={parallel}: {r2.seconds} s")
     # What: Print how long it took. Why: parallel lookups cut the wait.'''),
     md(f"""
-## Part D · Check before she sees it {concept_tag(24)}
+## Part D · Check before she sees it {concept_tag(18)}
 
 The draft reply says *"refunds take 3 days"*: a figure from a news site, not the policy. Reflection compares the
 draft with the **fact sheet** (what the tools actually returned) and a short rubric, and fixes it.
@@ -106,7 +106,7 @@ print("draft:", check["draft"]); print("issues:", check["issues"]); print("final
 # What: Print the draft, the problems found and the final reply. Why: see what the check fixed.
 print(check["rubric"])   # What: Print the checklist used. Why: what a good reply must contain.'''),
     md(f"""
-## Part E · Knowing when to stop {concept_tag(6)}
+## Part E · Knowing when to stop {concept_tag(19)}
 
 Policy search is down. With limits off, the loop keeps trying; with limits on (turns, tool calls, seconds, dollars,
 and a **repeat detector**: the same failing call 3 times), it stops and hands over to a person.

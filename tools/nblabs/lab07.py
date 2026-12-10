@@ -1,5 +1,5 @@
-"""Lab 7 · Remember: explicit memory (Agents 38), extraction (20), validation (42), conflicts (21), async writes (37),
-consolidation (36)."""
+"""Lab 7 · Remember: explicit memory (Agents 28), extraction (29), validation (30), conflicts (31), async writes (32),
+consolidation (33)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "07_remember"
@@ -25,7 +25,7 @@ remembered, some superseded, and one thing must never be stored.
     # What: Go through today's chat line by line. Why: the source of anything new to remember.
     print(f"{who:6} {line}")   # What: Print who said it and what. Why: read it before deciding what to save.'''),
     md(f"""
-## Part A · Extract, with evidence {concept_tag(20, 38)}
+## Part A · Extract, with evidence {concept_tag(29, 28)}
 
 Each candidate memory carries the **quote** it came from, so it can be checked. A line that starts "remember that…"
 is **explicit**: saved straight away, not left to the nightly job.
@@ -33,7 +33,7 @@ is **explicit**: saved straight away, not left to the nightly job.
     code('''display(pd.DataFrame(memory.extract()))
 # What: Show the facts pulled out of the chat. Why: candidates to remember, each with a type and confidence.'''),
     md(f"""
-## Part B · Validate before saving {concept_tag(42)}
+## Part B · Validate before saving {concept_tag(30)}
 
 A fixed pipeline, **sensitive check first**: card numbers (they pass the Luhn checksum), PINs and passwords are never
 stored. Then: is the quote really in the chat, is it lasting, is it new?
@@ -43,7 +43,7 @@ stored. Then: is the quote really in the chat, is it lasting, is it new?
 print("4111 1111 1111 1111 passes Luhn:", memory.luhn("4111 1111 1111 1111"))
 # What: Print whether a test card number passes the Luhn check. Why: a cheap check that spots card numbers that must never be stored.'''),
     md(f"""
-## Part C · When a new memory disagrees {concept_tag(21)}
+## Part C · When a new memory disagrees {concept_tag(31)}
 
 Facts and preferences have **one current value** per attribute. A new phone number doesn't overwrite the old one; the
 old one gets a `valid_until` and points to its replacement, so you can still see what was true and when.
@@ -64,7 +64,7 @@ print(s.save(memory.extract()[2]))       # the new number, extracted again
 # What: Try to save the same number again. Why: a forgotten fact mustn't creep back in.
 print(s.log)   # What: Print the log. Why: proves the request was respected.'''),
     md(f"""
-## Part D · In the background {concept_tag(37)}
+## Part D · In the background {concept_tag(32)}
 
 Writing memories takes about 1.5 s (a small model and a database write). In line, Asha would wait for it, and a
 failure would fail her reply. On a queue, she doesn't. At 12 jobs a second, how many workers?
@@ -96,7 +96,7 @@ display(pd.DataFrame([memory.race(lock=False), memory.race(lock=True)]))
 18 workers are exactly busy, so the queue grows forever; 24 run at 75%, and only 13% of jobs wait (for hundredths of a
 second). Two jobs for the same customer at once can both save the same memory: a **per-user lock** fixes it.
 
-## Part E · Tidy up at night """ + concept_tag(36) + """
+## Part E · Tidy up at night """ + concept_tag(33) + """
 
 Expire what stopped being true, fade old unimportant events, merge duplicates.
 """),

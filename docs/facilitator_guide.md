@@ -96,6 +96,6 @@ through every lab.
 
 ## A note on the deck
 
-The Advanced deck's chain slide cites "System Design 21, Retries". In the System Design track, SD 21 is *Throughput
-vs latency*; retries are covered by SD 8 (timeouts), SD 9 (circuit breakers) and SD 15 (model fallbacks). The labs
+The Advanced deck's chain slide cites "System Design 12, Retries". In the System Design track, SD 12 is *Throughput
+vs latency*; retries are covered by SD 20 (timeouts), SD 21 (circuit breakers) and SD 22 (model fallbacks). The labs
 link those.

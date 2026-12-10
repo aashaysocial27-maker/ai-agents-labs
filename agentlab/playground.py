@@ -46,7 +46,7 @@ def back(*ids: int) -> str:
 
 
 def chips(*refs: str) -> str:
-    """Inline links to earlier concepts, e.g. chips('LLM 10', 'SD 8')."""
+    """Inline links to earlier concepts, e.g. chips('LLM 17', 'SD 20')."""
     out = []
     for r in refs:
         track, cid = r.split()
@@ -207,7 +207,7 @@ def build_ui():
 
         with gr.Tab("🎯 1 · Understand"):
             gr.HTML(header(1))
-            gr.Markdown(back(7, 29))
+            gr.Markdown(back(1, 2))
             with gr.Row():
                 um = gr.Textbox(world.ASHA, label="Customer message", scale=3)
                 uc = gr.Checkbox(True, label="Calibrated (temperature scaling)", scale=1)
@@ -222,8 +222,8 @@ def build_ui():
 
         with gr.Tab("🔧 2 · Use tools"):
             gr.HTML(header(2))
-            gr.Markdown(back(1, 3, 30, 8, 2))
-            tdc = gr.Dataframe(label="Tool design (3): does the model pick the right tool?", wrap=True)
+            gr.Markdown(back(3, 4, 5, 6, 7))
+            tdc = gr.Dataframe(label="Tool design (4): does the model pick the right tool?", wrap=True)
             tdt = gr.Dataframe(label="Step by step, with the badly designed tools", wrap=True)
             with gr.Row():
                 tt = gr.Dropdown(list(world.TOOLS), value="create_dispute", label="Tool")
@@ -231,58 +231,58 @@ def build_ui():
                                             "reason": "duplicate_payment", "idempotency_key": "CUST-2231:T-5531"}),
                                 label="Arguments (JSON)", scale=3)
             with gr.Row():
-                ti = gr.Checkbox(True, label="Same idempotency key on retry (2)")
+                ti = gr.Checkbox(True, label="Same idempotency key on retry (7)")
                 ts = gr.Checkbox(True, label="The SMS went out before the timeout")
             tb = gr.Button("Validate and run the workflow", variant="primary")
-            tv = gr.Dataframe(label="Validation (30): schema → authorisation → business rules → key", wrap=True)
+            tv = gr.Dataframe(label="Validation (5): schema → authorisation → business rules → key", wrap=True)
             tvt = gr.Dataframe(label="What the agent tried at 10:20", wrap=True)
-            tr = gr.Dataframe(label="Fallback ladder for bad model output (8)", wrap=True)
+            tr = gr.Dataframe(label="Fallback ladder for bad model output (6)", wrap=True)
             twi = gr.Markdown()
             tw = gr.Dataframe(label="send_sms times out; the harness retries", wrap=True)
             tb.click(tools_view, [tt, ta, ti, ts], [tdc, tdt, tv, tvt, tr, twi, tw])
 
         with gr.Tab("🔌 3 · Connect"):
             gr.HTML(header(3))
-            gr.Markdown(back(9, 10, 31, 11, 12, 32))
+            gr.Markdown(back(8, 9, 10, 11, 12, 13))
             with gr.Row():
                 cq = gr.Textbox("PowerCo refund double charge", label="Web search")
-                cw = gr.Checkbox(True, label="Wrap results as untrusted data (9)")
+                cw = gr.Checkbox(True, label="Wrap results as untrusted data (8)")
                 ca = gr.Dropdown(list(connect.ALLOW), value="disputes", label="Agent (MCP allow-list, 12)")
             cb = gr.Button("Run", variant="primary")
             cp = gr.Textbox(label="What goes into the prompt", lines=8)
             ci = gr.Dataframe(label="Prompt injection test", wrap=True)
             with gr.Row():
-                cs = gr.Dataframe(label="9,000 texts against the partner's 50/s limit (10)")
-                cn = gr.Dataframe(label="N × M vs N + M (31)", wrap=True)
+                cs = gr.Dataframe(label="9,000 texts against the partner's 50/s limit (9)")
+                cn = gr.Dataframe(label="N × M vs N + M (10)", wrap=True)
             with gr.Row():
                 ct = gr.Dataframe(label="Tools this agent sees (11, 12)", wrap=True)
                 cv = gr.Dataframe(label="Per agent", wrap=True)
-            ck = gr.Dataframe(label="Skills (32): tokens per turn", wrap=True)
+            ck = gr.Dataframe(label="Skills (13): tokens per turn", wrap=True)
             cb.click(connect_view, [cq, cw, ca], [cp, ci, cs, cn, ct, cv, ck])
 
         with gr.Tab("🔁 4 · Loop & plan"):
             gr.HTML(header(4))
-            gr.Markdown(back(4, 5, 23, 28, 24, 6))
+            gr.Markdown(back(14, 15, 16, 17, 18, 19))
             with gr.Row():
                 ld = gr.Dropdown(model_choices, value="offline", label="Who chooses the tools")
-                lp = gr.Checkbox(True, label="Parallel lookups (28)")
-                lv = gr.Checkbox(True, label="Validation (30)")
+                lp = gr.Checkbox(True, label="Parallel lookups (17)")
+                lv = gr.Checkbox(True, label="Validation (5)")
                 lc = gr.Checkbox(True, label="Prompt cache")
-                lr = gr.Checkbox(True, label="Reflection (24)")
-                ll = gr.Checkbox(True, label="Limits (6)")
+                lr = gr.Checkbox(True, label="Reflection (18)")
+                ll = gr.Checkbox(True, label="Limits (19)")
                 lbk = gr.Checkbox(False, label="Policy search is down")
             lb = gr.Button("Run Asha's task", variant="primary")
             li = gr.Markdown()
-            lt = gr.Dataframe(label="Think → act → observe (4, 5)", wrap=True)
+            lt = gr.Dataframe(label="Think → act → observe (14, 15)", wrap=True)
             ls = gr.Dataframe(label="Summary", wrap=True)
             lrep = gr.Markdown()
             lg = gr.Dataframe(label="Goal check, in code", wrap=True)
             lb.click(loop_view, [ld, lp, lv, lc, lr, ll, lbk, session], [li, lt, ls, lrep, lg])
             gr.HTML(f"<div style='font:13px system-ui'>Why the loop costs what it does: every turn re-sends the "
-                    f"prompt{chips('LLM 12', 'LLM 10')}</div>")
+                    f"prompt{chips('LLM 13', 'LLM 17')}</div>")
             pb = gr.Button("Plan and cost")
             with gr.Row():
-                pc = gr.Dataframe(label="Planning (23): critical path", wrap=True)
+                pc = gr.Dataframe(label="Planning (16): critical path", wrap=True)
                 pp = gr.Dataframe(label="Lookups: parallel vs one after another", wrap=True)
             with gr.Row():
                 pt = gr.Dataframe(label="Tokens turn by turn")
@@ -291,12 +291,12 @@ def build_ui():
 
         with gr.Tab("🪟 5 · Context"):
             gr.HTML(header(5))
-            gr.Markdown(back(16, 18, 17))
+            gr.Markdown(back(20, 21, 22))
             with gr.Row():
-                xo = gr.Radio(["stable first", "changing first"], value="stable first", label="Order (16)")
+                xo = gr.Radio(["stable first", "changing first"], value="stable first", label="Order (20)")
                 xe = gr.Checkbox(False, label="Put in everything we have")
                 xc = gr.Slider(0, 6, 3, step=1, label="Clear tool results after n turns (18; 0 = never)")
-                xk = gr.Checkbox(True, label="Compaction keeps every id (17)")
+                xk = gr.Checkbox(True, label="Compaction keeps every id (22)")
                 xa = gr.Slider(0.5, 1.0, 0.7, step=0.05, label="Compact at (share of the window)")
             xb = gr.Button("Build the window", variant="primary")
             xi = gr.Markdown()
@@ -309,79 +309,79 @@ def build_ui():
 
         with gr.Tab("🔎 6 · Recall"):
             gr.HTML(header(6))
-            gr.Markdown(back(19, 41, 22, 39, 40))
+            gr.Markdown(back(23, 24, 25, 26, 27))
             with gr.Row():
                 rt = gr.Textbox("Which city should we send the new card to?", label="Task", scale=2)
-                ra = gr.Checkbox(True, label="Time-aware (39)")
-                rq = gr.Textbox("last time a bill was taken twice", label="History search (40)", scale=2)
+                ra = gr.Checkbox(True, label="Time-aware (26)")
+                rq = gr.Textbox("last time a bill was taken twice", label="History search (27)", scale=2)
             rb = gr.Button("Recall", variant="primary")
-            rr = gr.Dataframe(label="Top memories: 0.6 relevance + 0.2 freshness + 0.2 importance (22)", wrap=True)
+            rr = gr.Dataframe(label="Top memories: 0.6 relevance + 0.2 freshness + 0.2 importance (25)", wrap=True)
             rw = gr.Dataframe(label="Relevance alone vs the blend", wrap=True)
             with gr.Row():
                 rv = gr.Dataframe(label="Validity filter", wrap=True)
-                rc = gr.Dataframe(label="Cold start (41)", wrap=True)
+                rc = gr.Dataframe(label="Cold start (24)", wrap=True)
             rh = gr.Dataframe(label="Past conversations: keyword + meaning, fused (RRF)", wrap=True)
             rb.click(recall_view, [rt, ra, rq], [rr, rw, rv, rc, rh])
 
         with gr.Tab("💾 7 · Remember"):
             gr.HTML(header(7))
-            gr.Markdown(back(38, 20, 42, 21, 37, 36))
+            gr.Markdown(back(28, 29, 30, 31, 32, 33))
             with gr.Row():
-                mw = gr.Slider(18, 40, 24, step=1, label="Memory workers (37)")
+                mw = gr.Slider(18, 40, 24, step=1, label="Memory workers (32)")
                 ml = gr.Checkbox(True, label="Per-user lock")
             mb = gr.Button("Remember today's chat", variant="primary")
             with gr.Row():
-                me = gr.Dataframe(label="Extracted, with evidence (20)", wrap=True)
-                mv = gr.Dataframe(label="Validated before saving (42)", wrap=True)
-            mlog = gr.Dataframe(label="Saved, superseded, rejected (38, 21)", wrap=True)
+                me = gr.Dataframe(label="Extracted, with evidence (29)", wrap=True)
+                mv = gr.Dataframe(label="Validated before saving (30)", wrap=True)
+            mlog = gr.Dataframe(label="Saved, superseded, rejected (28, 31)", wrap=True)
             with gr.Row():
                 mq = gr.Dataframe(label="12 jobs a second × 1.5 s", wrap=True)
                 mr = gr.Dataframe(label="Two jobs at once", wrap=True)
-            mc = gr.Dataframe(label="Nightly consolidation (36)", wrap=True)
+            mc = gr.Dataframe(label="Nightly consolidation (33)", wrap=True)
             mb.click(remember_view, [mw, ml], [me, mv, mlog, mq, mr, mc])
 
         with gr.Tab("🤝 8 · Team up"):
             gr.HTML(header(8))
-            gr.Markdown(back(25, 26, 27, 34))
+            gr.Markdown(back(34, 35, 36, 37))
             with gr.Row():
                 ar = gr.Checkbox(True, label="Researcher saw a forum post ('3 days')")
-                aw = gr.Slider(1, 8, 4, step=1, label="Workers (26)")
+                aw = gr.Slider(1, 8, 4, step=1, label="Workers (35)")
                 asb = gr.Radio(["id", "date"], value="id", label="Split by")
             with gr.Row():
                 ac = gr.Dropdown(["duplicate bill", "card fraud worded as a dispute"], value="card fraud worded as "
-                                 "a dispute", label="Handoff case (27)")
+                                 "a dispute", label="Handoff case (36)")
                 am = gr.Slider(0, 5, 3, step=1, label="Max handoffs (0 = no guardrails)")
                 asl = gr.Checkbox(False, label="PowerCo's agent is slow (12 s)")
             ab = gr.Button("Run", variant="primary")
             with gr.Row():
-                af = gr.Dataframe(label="Fact sheet (25)", wrap=True)
+                af = gr.Dataframe(label="Fact sheet (34)", wrap=True)
                 awr = gr.Markdown()
             with gr.Row():
                 ao = gr.Dataframe(label="40 supplier payments", wrap=True)
                 awt = gr.Dataframe(label="Time vs workers")
             ap = gr.Markdown()
             an = gr.Dataframe(label="Handoff note vs full history", wrap=True)
-            aa = gr.Dataframe(label="A2A with PowerCo's agent (34)", wrap=True)
+            aa = gr.Dataframe(label="A2A with PowerCo's agent (37)", wrap=True)
             aout = gr.Markdown()
             ab.click(team_view, [ar, aw, asb, ac, am, asl], [af, awr, ao, awt, ap, an, aa, aout])
 
         with gr.Tab("🏭 9 · Production"):
             gr.HTML(header(9))
-            gr.Markdown(back(35, 13, 33, 14, 15, 43))
+            gr.Markdown(back(38, 39, 40, 41, 42, 43))
             with gr.Row():
                 pa = gr.Slider(500, 45_000, 7_800, step=100, label="Duplicate amount (₹)")
                 pd_ = gr.Radio(["approve", "decline"], value="approve", label="Priya")
             pbtn = gr.Button("Run (takes a few seconds)", variant="primary")
-            ph = gr.Dataframe(label="Harness ablation (35): same model, one part off at a time", wrap=True)
+            ph = gr.Dataframe(label="Harness ablation (38): same model, one part off at a time", wrap=True)
             with gr.Row():
                 pl = gr.Dataframe(label="Eval ladder, 200 tasks", wrap=True)
                 pn = gr.Dataframe(label="Same harness, 5 runs")
-            pcr = gr.Dataframe(label="Crash right after the SMS (14)", wrap=True)
+            pcr = gr.Dataframe(label="Crash right after the SMS (41)", wrap=True)
             with gr.Row():
-                pap = gr.Dataframe(label="Human in the loop (15)", wrap=True)
+                pap = gr.Dataframe(label="Human in the loop (42)", wrap=True)
                 prv = gr.Dataframe(label="Reviewers", wrap=True)
             pst = gr.Dataframe(label="Checkpoint storage (43)", wrap=True)
-            pfw = gr.Dataframe(label="Plain loop vs Agents SDK vs LangGraph (13, 33)", wrap=True)
+            pfw = gr.Dataframe(label="Plain loop vs Agents SDK vs LangGraph (39, 40)", wrap=True)
             pbtn.click(production_view, [pa, pd_], [ph, pl, pn, pcr, pap, prv, pst, pfw])
 
         with gr.Tab("🏁 Capstone · Your design"):

@@ -1,4 +1,4 @@
-"""Lab 8 · Team up: research / writer split (Agents 25), orchestrator-worker (26), handoffs (27), A2A (34)."""
+"""Lab 8 · Team up: research / writer split (Agents 34), orchestrator-worker (35), handoffs (36), A2A (37)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "08_team_up"
@@ -21,7 +21,7 @@ confirms the duplicate. This lab builds each, with the guardrail that keeps it s
     code('''from agentlab import checks, team
 # What: Load the course helpers: checks and multi-agent team tools. Why: some jobs are better split across several agents.'''),
     md(f"""
-## Part A · Research, then write {concept_tag(25)}
+## Part A · Research, then write {concept_tag(34)}
 
 The researcher has tools and a big context full of raw results, including a forum post claiming "3 days". It hands
 over a short **fact sheet**: every fact with a source. The writer sees only the sheet and a style guide.
@@ -39,7 +39,7 @@ print(team.split_value())
 The writer cites only trusted refs and ignores the forum post; its context is about 180 tokens, small enough for a
 cheap model. In the deck's numbers, unsupported claims fall from 4.5% to 1% for about 0.3¢ a task.
 
-## Part B · An orchestrator and workers """ + concept_tag(26) + """
+## Part B · An orchestrator and workers """ + concept_tag(35) + """
 
 A Business customer's 40 supplier payments, about 2 s each to check. Four workers take 10 each (by **id**), return
 typed findings, and the orchestrator checks **coverage** before merging.
@@ -73,7 +73,7 @@ coverage_ok = checks.check_coverage_ok(coverage_ok)
 3.2× faster for 40 items; for 4 items, planning and merging cost more than they save. Rule: workers only for ten or
 more independent items.
 
-## Part C · Handing the conversation on {concept_tag(27)}
+## Part C · Handing the conversation on {concept_tag(36)}
 
 After a handoff the specialist **owns** the conversation. It gets a short structured note, not the whole history.
 """),
@@ -90,7 +90,7 @@ print("max 3 handoffs:", " → ".join(team.route("card fraud worded as a dispute
 print("+ no handing back without new information:", " → ".join(team.route("card fraud worded as a dispute")))
 # What: Route it with no handing back unless there's new information. Why: stops pointless back-and-forth.'''),
     md(f"""
-## Part D · Another company's agent {concept_tag(34)}
+## Part D · Another company's agent {concept_tag(37)}
 
 PowerCo publishes an **Agent Card**; the Disputes agent sends a message and follows the **task** through its states.
 `input-required` is normal: answer it. Past a 10 s timeout, carry on and mark the check pending.
