@@ -4,7 +4,7 @@
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
-The model never touches the bank's systems: it asks, your code checks and acts. At 10:20 the agent asked to dispute the **wrong payment** and a code check stopped it; the SMS timed out and a retry with the same key meant Asha got **one** text, not two.
+The model never touches the bank's systems: it asks, your code checks and acts. At 10:20 the agent asked to dispute the **wrong payment** and a code check stopped it; the SMS timed out and a retry with the same key meant John got **one** text, not two.
 
 ## 3 · Tool design (3 min) · concept 4
 Open **🔧 2 · Use tools**: vague tool names get 2 of 10 picks right, clear ones 10 of 10.
@@ -13,7 +13,7 @@ Open **🔧 2 · Use tools**: vague tool names get 2 of 10 picks right, clear on
 Edit the JSON (try `CUST-9999`) and click **Validate**: schema, authorisation, business rules, key.
 
 ## 3 · Retries (3 min) · concept 7
-Untick **Same idempotency key on retry**: Asha gets two texts.
+Untick **Same idempotency key on retry**: John gets two texts.
 
 > **Takeaway:** every side effect needs a check before it runs and a key that makes a retry safe.
 

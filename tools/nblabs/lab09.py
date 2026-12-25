@@ -75,7 +75,7 @@ print("tasks for ±1.3 points:", P.tasks_needed(0.85, 0.0126))
     md(f"""
 ## Part B · A graph with checkpoints {concept_tag(39, 41)}
 
-Asha's task as a graph: understand → plan → act (looping over the plan) → notify → reflect → reply. After every node
+John's task as a graph: understand → plan → act (looping over the plan) → notify → reflect → reply. After every node
 the state is saved. Then the worker **dies right after sending the SMS**, before saving.
 """),
     code('''g = P.run_graph()

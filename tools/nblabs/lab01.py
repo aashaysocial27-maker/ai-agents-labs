@@ -11,7 +11,7 @@ CELLS = [
 
 **Time:** about 50 minutes · **Level:** beginner · **Runs:** free, no key needed
 
-Before HelpDesk does anything, it must work out **what Asha wants**, and whether the request needs a model at all.
+Before HelpDesk does anything, it must work out **what John wants**, and whether the request needs a model at all.
 "What's my balance?" is an API call and a template. "PowerCo took my bill twice" needs an agent. Sending everything to
 the agent is the most expensive way to be slow.
 """),
@@ -21,13 +21,13 @@ the agent is the most expensive way to be slow.
     code('''from agentlab import checks, understand, world
 # What: Load the course helpers: checks, message understanding and the bank's pretend world. Why: an agent must first understand what the customer wants.'''),
     md(f"""
-## Part A · What does she want? {concept_tag(1)}
+## Part A · What does he want? {concept_tag(1)}
 
 A small, fast classifier (here: keyword evidence and a softmax; in production a fine-tuned small model, about 20 ms)
 gives an **intent**, a **confidence**, and the **slots** the next step needs (biller, amount, date).
 """),
-    code('''for m in [world.ASHA, "What's my balance?", "Block my card, I lost it", "hmm the thing from before"]:
-    # What: Try four messages: Asha's, a balance question, a lost card, and a vague one. Why: real messages range from clear to unclear.
+    code('''for m in [world.JOHN, "What's my balance?", "Block my card, I lost it", "hmm the thing from before"]:
+    # What: Try four messages: John's, a balance question, a lost card, and a vague one. Why: real messages range from clear to unclear.
     print(understand.classify(m))
     # What: Print what the classifier thinks each one wants, and how sure it is. Why: the agent's next step depends on getting this right.'''),
     md("""

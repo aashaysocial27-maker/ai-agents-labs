@@ -11,7 +11,7 @@ CELLS = [
 
 **Time:** about 60 minutes · **Level:** all · **Runs:** free, no key needed
 
-Everything in one place: Asha's task stage by stage against a **budget** (≤ 12 s at the 95th percentile, ≤ 6¢), a
+Everything in one place: John's task stage by stage against a **budget** (≤ 12 s at the 95th percentile, ≤ 6¢), a
 **capacity and cost plan** for 300,000 agent tasks a day, and the **decision register**: one decision per concept.
 Change the levers, see what they're worth, and save your design.
 """),
@@ -20,9 +20,9 @@ Change the levers, see what they're worth, and save your design.
     code('''from agentlab import capstone, checks
 # What: Load the course helpers: the capstone and checks. Why: the capstone puts every earlier lab together into one design.'''),
     md("""
-## Part A · Asha's task, stage by stage
+## Part A · John's task, stage by stage
 
-Times add up along the critical path; the memory job runs after the reply, off her path.
+Times add up along the critical path; the memory job runs after the reply, off his path.
 """),
     code('''d = capstone.Design()
 # What: Start from the course's design with every lever on. Why: the design to test against the budget.

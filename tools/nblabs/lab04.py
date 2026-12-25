@@ -13,8 +13,8 @@ CELLS = [
 **Time:** about 75 minutes · **Level:** intermediate · **Runs:** free offline; with a Claude key, Claude itself
 chooses the tools (about 3-6¢ a run, inside the session's spending cap)
 
-An agent is a loop: **think → act → observe**, until the task is done or something says stop. This lab runs Asha's
-task through the loop, prices it, speeds it up, checks the reply before she sees it, and makes sure a broken tool
+An agent is a loop: **think → act → observe**, until the task is done or something says stop. This lab runs John's
+task through the loop, prices it, speeds it up, checks the reply before he sees it, and makes sure a broken tool
 can't keep the loop going forever.
 """),
     concept_header(4),
@@ -32,19 +32,19 @@ Each turn the model writes a one-sentence **thought**, asks for one or more tool
 (**observe**): the ReAct pattern. The harness runs the tools, validates them (Lab 2) and keeps count.
 """),
     code('''r = agent.run(MODEL)
-# What: Run the agent on Asha's case. Why: follow the loop: think, call tools, read results, repeat.
+# What: Run the agent on John's case. Why: follow the loop: think, call tools, read results, repeat.
 print(r.driver)   # What: Print who drove it. Why: real model or demo.
 display(pd.DataFrame(agent.trace(r)))   # What: Show each turn and tool call. Why: every action must be traceable.
 display(pd.DataFrame([agent.summary(r)]))
 # What: Show the totals: turns, tokens, cost and time. Why: what one task costs the bank.
-print("Reply:", r.reply)   # What: Print the reply. Why: what Asha would see.'''),
+print("Reply:", r.reply)   # What: Print the reply. Why: what John would see.'''),
     md("""
 Offline: 6 turns, 7 tool calls, about 9 s and 3.4¢. The thoughts are logged with every call, so a person can read why
 the agent did what it did.
 
 ## Part B · Why the loop costs what it costs
 
-Every turn **re-sends the whole prompt so far**: instructions, tool definitions, Asha's context (2,800 tokens, the
+Every turn **re-sends the whole prompt so far**: instructions, tool definitions, John's context (2,800 tokens, the
 same every turn) plus each step's results (about 280 tokens more per turn). Six turns re-send 21,000 input tokens.
 The stable start is read from the **prompt cache** at a tenth of the price.
 """),
@@ -93,7 +93,7 @@ print(agent.parallel_time())   # What: Print the time if independent steps run i
     print(f"parallel lookups={parallel}: {r2.seconds} s")
     # What: Print how long it took. Why: parallel lookups cut the wait.'''),
     md(f"""
-## Part D · Check before she sees it {concept_tag(18)}
+## Part D · Check before he sees it {concept_tag(18)}
 
 The draft reply says *"refunds take 3 days"*: a figure from a news site, not the policy. Reflection compares the
 draft with the **fact sheet** (what the tools actually returned) and a short rubric, and fixes it.

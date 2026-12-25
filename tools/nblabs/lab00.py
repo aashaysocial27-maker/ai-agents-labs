@@ -13,12 +13,12 @@ CELLS = [
 **Time:** about 40 minutes · **Level:** beginner · **Runs:** free, no key needed
 
 In the [System Design track]({SD_REPO}) HelpDesk learned to answer a million chat turns a day: fast, cheap, and
-still standing when a provider fails. But it only **answered**. On **3 December at 10:20** Asha types:
+still standing when a provider fails. But it only **answered**. On **3 December at 10:20** John types:
 
 > *"PowerCo took my electricity bill twice. Please sort it out, and text me when it's done."*
 
-An answer ("here's how to raise a dispute") leaves the work to her. An **agent** does it: finds the two ₹1,200
-payments, checks with PowerCo, opens dispute **DR-4471** for the second one, texts her, and replies citing the
+An answer ("here's how to raise a dispute") leaves the work to him. An **agent** does it: finds the two ₹1,200
+payments, checks with PowerCo, opens dispute **DR-4471** for the second one, texts him, and replies citing the
 policy. This track builds that agent in nine steps.
 
 > ### 🗺️ The nine steps of this track
@@ -47,19 +47,19 @@ let Claude choose the tools instead.
 # What: Compare a chatbot with an agent, side by side. Why: an agent doesn't just answer; it takes actions, which raises the stakes.'''),
     md("""
 The agent makes 6 model calls and 7 tool calls, takes about 9 s and costs about 3.4¢, against one call, 2.6 s and
-under 1¢. What Asha gets is different in kind: **money moves**. So does what can go wrong: a chatbot can give a
-wrong answer; an agent can take a **wrong action**: dispute the wrong payment, text her twice, promise a refund
+under 1¢. What John gets is different in kind: **money moves**. So does what can go wrong: a chatbot can give a
+wrong answer; an agent can take a **wrong action**: dispute the wrong payment, text him twice, promise a refund
 date the policy doesn't make. Most of this track is about making actions safe.
 
 Here is the agent's run, step by step: what it thought, which tool it called, and what came back.
 """),
-    code('''r = agent.run()   # What: Run the agent on Asha's case. Why: see it plan, call tools and finish the job.
+    code('''r = agent.run()   # What: Run the agent on John's case. Why: see it plan, call tools and finish the job.
 display(pd.DataFrame(agent.trace(r)))   # What: Show each step it took. Why: every action must be traceable.
-print("Reply:", r.reply)   # What: Print its reply to Asha. Why: what the customer would see.'''),
+print("Reply:", r.reply)   # What: Print its reply to John. Why: what the customer would see.'''),
     md("""
 Notice turn 3: the agent asked to dispute **T-5531**, the *first* payment, and the harness refused before anything
-ran (Lab 2). Turn 5: the SMS gateway timed out and the retry used the same idempotency key, so Asha got one text, not
-two (Lab 2). The final reply was checked and corrected before she saw it (Lab 4).
+ran (Lab 2). Turn 5: the SMS gateway timed out and the retry used the same idempotency key, so John got one text, not
+two (Lab 2). The final reply was checked and corrected before he saw it (Lab 4).
 
 "Done" is checked **in code**, against the world, not taken from the model's word:
 """),
@@ -102,7 +102,7 @@ That's why Lab 9 checkpoints every step.
     code('''display(pd.DataFrame(bridge.WHAT_CHANGES))
 # What: Show what changes when a chatbot becomes an agent. Why: each change is a new risk to design for.'''),
     md("""
-## Part D · Asha's task, and where each part is taught
+## Part D · John's task, and where each part is taught
 """),
     code('''display(pd.DataFrame(bridge.journey()))
 # What: Show the journey through the course's labs. Why: see where each risk is handled.'''),

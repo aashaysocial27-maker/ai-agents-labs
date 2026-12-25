@@ -36,10 +36,10 @@ Each notebook has ✏️ exercises with automatic checks (a reference answer ste
 
 ## The story
 
-**3 December, 10:20.** Asha writes: *"PowerCo took my electricity bill twice. Please sort it out, and text me when
+**3 December, 10:20.** John writes: *"PowerCo took my electricity bill twice. Please sort it out, and text me when
 it's done."* ExampleBank's Disputes agent finds two ₹1,200 debits two minutes apart with the same bill reference
 (T-5531 and T-5532), confirms the duplicate with PowerCo's own agent over A2A, opens dispute **DR-4471** for the
-later one, texts her (**SMS-7781**) and replies citing **POL-12 §3**: refund within 5 working days. About **9 s and
+later one, texts him (**SMS-7781**) and replies citing **POL-12 §3**: refund within 5 working days. About **9 s and
 4¢**. Along the way it tries to dispute the wrong payment (validation stops it), the SMS gateway times out (the
 retry's idempotency key stops a second text), a web page tries to give it orders (the untrusted wrapper removes it)
 and its draft promises "3 days" (reflection fixes it). Each lab explains one part.
@@ -78,11 +78,11 @@ from agentlab.playground import launch
 launch()        # in Colab: a public link you can share while the notebook runs
 ```
 
-- **🌉 0**: the chatbot vs the agent; runs in flight; Asha's journey.
+- **🌉 0**: the chatbot vs the agent; runs in flight; John's journey.
 - **🎯 1 · Understand**: classify any message, calibration on/off, the route table and the daily bill.
 - **🔧 2 · Use tools**: tool design, validate any tool call, the fallback ladder, retries with and without keys.
 - **🔌 3 · Connect**: prompt injection, the SMS partner's limit, N × M vs N + M, MCP allow-lists, skills.
-- **🔁 4 · Loop & plan**: run Asha's task with any harness part off; offline or Claude.
+- **🔁 4 · Loop & plan**: run John's task with any harness part off; offline or Claude.
 - **🪟 5 · Context**: build the window, put everything in, compaction with and without ids.
 - **🔎 6 · Recall**: top memories, the validity filter, cold start, history search.
 - **💾 7 · Remember**: extraction, validation, conflicts, workers and locks, consolidation.
@@ -108,5 +108,5 @@ tests/
 
 On a laptop: `pip install -r requirements-dev.txt`, then `pytest -q` and `python tools/run_notebooks.py`.
 
-ExampleBank, Asha, PowerCo and every number here are fictional or illustrative. Model prices are from Anthropic's
+ExampleBank, John, PowerCo and every number here are fictional or illustrative. Model prices are from Anthropic's
 documentation in December 2026 and change: check https://claude.com/pricing.

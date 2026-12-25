@@ -6,7 +6,7 @@
 One customer task end to end: about **9 s and 4¢**, inside a budget of 12 s and 6¢. At 300,000 agent tasks a day the
 whole HelpDesk costs about **$12,900 a day** (about $385k a month), and about $9,000 of that is the agent loop.
 
-## 1 · Asha's task, stage by stage (3 min)
+## 1 · John's task, stage by stage (3 min)
 Open **🏁 Capstone · Your design** and click **Evaluate my design**: every stage's seconds and cents, with the concepts
 behind it.
 

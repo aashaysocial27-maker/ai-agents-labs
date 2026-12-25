@@ -12,8 +12,8 @@ CELLS = [
 
 **Time:** about 50 minutes · **Level:** intermediate · **Runs:** free, no key needed
 
-HelpDesk has talked to Asha before. It knows she prefers a text to an email, that she pays PowerCo by autopay, that
-she moved from Pune to Mumbai in July. This lab finds the **three** memories that matter for today's task, and only
+HelpDesk has talked to John before. It knows he prefers a text to an email, that he pays PowerCo by autopay, that
+he moved from Pune to Mumbai in July. This lab finds the **three** memories that matter for today's task, and only
 memories that are still true.
 """),
     concept_header(6),
@@ -22,20 +22,20 @@ memories that are still true.
     code('''from agentlab import checks, memory, world
 # What: Load the course helpers: checks, memory tools and the bank's pretend world. Why: memory lets the agent remember customers between conversations.'''),
     md(f"""
-## Part A · What it knows about Asha {concept_tag(23)}
+## Part A · What it knows about John {concept_tag(23)}
 
 23 memories, each with a kind (fact, preference, event), an importance, and when it was true. In production these
 are rows in Postgres with pgvector, and every query filters to one user.
 """),
     code('''display(pd.DataFrame(memory.MEMORIES)[["id", "text", "kind", "importance", "created", "valid_until"]])
-# What: Show everything remembered about Asha: text, kind, importance, when it was saved and until when it's valid. Why: memories must be relevant, current and allowed to expire.'''),
+# What: Show everything remembered about John: text, kind, importance, when it was saved and until when it's valid. Why: memories must be relevant, current and allowed to expire.'''),
     md(f"""
 ## Part B · The three that matter {concept_tag(25)}
 
 Score = **0.6 × relevance + 0.2 × freshness + 0.2 × importance**, where freshness halves every 180 days.
 """),
-    code('''display(pd.DataFrame(memory.retrieve(world.ASHA, k=3)))
-# What: Find the 3 memories most useful for Asha's message. Why: only the useful ones should go into the prompt.'''),
+    code('''display(pd.DataFrame(memory.retrieve(world.JOHN, k=3)))
+# What: Find the 3 memories most useful for John's message. Why: only the useful ones should go into the prompt.'''),
     md("""
 **✏️ Exercise 1 · The blended score.** Write `memory_score(relevance, age_days, importance, half_life=180)`, rounded
 to 3 places. (Freshness: `0.5 ** (age_days / half_life)`.)
@@ -67,7 +67,7 @@ display(pd.DataFrame(memory.recall_at_k()))
 ## Part C · Only what's still true {concept_tag(26)}
 
 Each memory has **valid_from** and **valid_until**. Filter by validity *before* scoring, so the model never sees an
-address she left in June.
+address he left in June.
 """),
     code('''display(pd.DataFrame(memory.time_aware_demo()))
 # What: Show a memory that has expired being left out. Why: an out-of-date fact (an old address, a closed card) is worse than none.'''),
@@ -79,8 +79,8 @@ start.
 """),
     code('''display(pd.DataFrame(memory.DEFAULTS))
 # What: Show the defaults used when nothing is remembered. Why: new customers still need a sensible start.
-print(memory.cold_start(world.ASHA))
-# What: Print what the agent knows about Asha on a first visit (cold start). Why: it must work well without memories too.'''),
+print(memory.cold_start(world.JOHN))
+# What: Print what the agent knows about John on a first visit (cold start). Why: it must work well without memories too.'''),
     md(f"""
 ## Part E · Searching past conversations {concept_tag(27)}
 

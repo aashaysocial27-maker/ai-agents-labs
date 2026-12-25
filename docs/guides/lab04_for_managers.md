@@ -7,7 +7,7 @@
 An agent is a loop, and every turn re-sends the whole prompt: 6 turns cost **3¢ with the prompt cache, 7.5¢ without**. Limits stop a broken loop at **1.1¢ instead of 32¢**.
 
 ## 1 · Run the loop (4 min) · concepts 14, 15
-Open **🔁 4 · Loop & plan** and click **Run Asha's task**: each turn's thought, tool and result, then the goal check.
+Open **🔁 4 · Loop & plan** and click **Run John's task**: each turn's thought, tool and result, then the goal check.
 
 ## 2 · Switch parts off (4 min) · concepts 18, 17
 Untick **Validation**: the wrong payment is disputed. Untick **Reflection**: the reply promises '3 days'. Untick **Parallel lookups**: one second slower.

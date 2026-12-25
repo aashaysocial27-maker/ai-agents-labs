@@ -12,7 +12,7 @@ CELLS = [
 **Time:** about 50 minutes · **Level:** intermediate · **Runs:** free, no key needed
 
 The model sees only what's in its window, every turn. Too little and it guesses; too much and it's slow, expensive and
-distracted. This lab builds the window for Asha's 4th turn against an 8,000-token budget, keeps the task's own
+distracted. This lab builds the window for John's 4th turn against an 8,000-token budget, keeps the task's own
 thread tidy, and compacts a long task without losing what it must remember.
 """),
     concept_header(5),
@@ -25,8 +25,8 @@ thread tidy, and compacts a long task without losing what it must remember.
 
 Every part that *could* go in, with a priority (0 = must keep) and whether it is the same every turn (**stable**).
 """),
-    code('''display(pd.DataFrame(context.parts_for_asha()))
-# What: Show every part that could go into the agent's prompt for Asha, with its size and priority. Why: not everything fits, so something has to be left out.'''),
+    code('''display(pd.DataFrame(context.parts_for_john()))
+# What: Show every part that could go into the agent's prompt for John, with its size and priority. Why: not everything fits, so something has to be left out.'''),
     md("""
 **✏️ Exercise 1 · Fit the budget.** Write `fit(parts, budget)`. Each part is `(name, tokens, priority)`. Sort by
 priority (lowest first), drop from the end until the total fits, and return the names in priority order.
@@ -40,8 +40,8 @@ priority (lowest first), drop from the end until the total fits, and return the 
     return [p[0] for p in kept]   # What: Return the names of the parts kept. Why: what the agent will see.
 
 fit = checks.check_fit(fit)   # What: Check your function. Why: the result below depends on it.
-parts = [(p["part"], p["tokens"], p["priority"]) for p in context.parts_for_asha()]
-# What: Get Asha's parts as name, tokens and priority. Why: the input to your function.
+parts = [(p["part"], p["tokens"], p["priority"]) for p in context.parts_for_john()]
+# What: Get John's parts as name, tokens and priority. Why: the input to your function.
 print(fit(parts, context.BUDGET))   # What: Print what fits the budget. Why: check the essentials survived.''',
          '''def fit(parts, budget):
     # What: Define fitting the parts into a token budget. Why: the most important information must always make it in.
@@ -49,14 +49,14 @@ print(fit(parts, context.BUDGET))   # What: Print what fits the budget. Why: che
     # What: Your turn: sort by priority and drop from the end until it fits. Why: the most important information must always make it in.
 
 fit = checks.check_fit(fit)   # What: Check your function. Why: the result below depends on it.
-parts = [(p["part"], p["tokens"], p["priority"]) for p in context.parts_for_asha()]
-# What: Get Asha's parts as name, tokens and priority. Why: the input to your function.
+parts = [(p["part"], p["tokens"], p["priority"]) for p in context.parts_for_john()]
+# What: Get John's parts as name, tokens and priority. Why: the input to your function.
 print(fit(parts, context.BUDGET))   # What: Print what fits the budget. Why: check the essentials survived.'''),
     md("""
 Then **order** it: stable parts first, so the prompt cache reuses the same start every turn; the evidence the model
 must use last, where models attend best in a long prompt.
 """),
-    code('''b = context.build()   # What: Build the full prompt for Asha's case. Why: see the final layout.
+    code('''b = context.build()   # What: Build the full prompt for John's case. Why: see the final layout.
 display(pd.DataFrame(b["rows"]))   # What: Show each part. Why: what's in it and in what order.
 print({k: v for k, v in b.items() if k != "rows"})   # What: Print the totals. Why: size and cost of the prompt.
 display(pd.DataFrame(context.compare_orders()))

@@ -88,7 +88,7 @@ system. The ones here speak MCP's shape in-process; the cell after shows the sam
 print(srv["core-banking"].list_tools()["result"]["tools"][0])
 # What: Print the first tool the core banking server offers. Why: each server describes its own tools.
 print(srv["core-banking"].call_tool("find_debits", {"customer_id": "CUST-2231", "days": 7, "biller": "PowerCo"}))
-# What: Call a tool to find Asha's recent PowerCo debits. Why: the same call works from any MCP client.
+# What: Call a tool to find John's recent PowerCo debits. Why: the same call works from any MCP client.
 print(srv["policies"].add_tool("send_email"))      # clients hear the list changed
 # What: Add a tool and print the change notice. Why: clients learn about new tools without a code change.
 print(connect.MCP_SERVER_CODE)

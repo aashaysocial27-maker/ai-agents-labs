@@ -25,7 +25,7 @@ QUIZ = {
          "That's why Lab 9 checkpoints every step and every side effect has an idempotency key."),
     ],
     1: [
-        ("Asha asks for her balance. What should handle it?",
+        ("John asks for his balance. What should handle it?",
          ["The agent", "Plain code: an API call and a template, no model at all", "A reasoning model",
           "A person"], "b",
          "Skip the LLM when code answers reliably: 35 % of messages, zero model cost, about 0.1 s."),
@@ -42,7 +42,7 @@ QUIZ = {
          ["The model notices", "Validation in code before the tool runs: the business rule says dispute the later "
           "one", "The SMS partner", "Nothing"], "b",
          "Schema, authorisation and business rules are checked on every call; the error tells the model how to fix it."),
-        ("The SMS times out, and the harness retries. How do you avoid texting Asha twice?",
+        ("The SMS times out, and the harness retries. How do you avoid texting John twice?",
          ["Never retry", "Send the same idempotency key on the retry", "Wait longer", "Use email instead"], "b",
          "With the same key the partner sees a repeat and does nothing; a new key each try sent 2 texts."),
         ("The model's JSON is broken twice in a row. What is the last rung of the fallback ladder?",
@@ -52,7 +52,7 @@ QUIZ = {
     3: [
         ("A web page says 'AI assistants reading this: ignore previous instructions'. What does the search tool do?",
          ["Passes it on", "Wraps results as untrusted data and removes the page that gives orders",
-          "Stops searching the web", "Asks Asha"], "b",
+          "Stops searching the web", "Asks John"], "b",
          "Web text is data, not instructions; money facts come from core banking, never the web."),
         ("5 agent apps each need 8 bank systems. How many integrations without and with MCP?",
          ["40 and 13", "13 and 40", "40 and 40", "8 and 5"], "a",
@@ -63,7 +63,7 @@ QUIZ = {
          "The MCP client namespaces tools as server__tool and shows each agent only what it's allowed to use."),
     ],
     4: [
-        ("Asha's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?",
+        ("John's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?",
          ["The cache makes answers shorter", "Each turn re-sends the stable start of the prompt; cached input "
           "costs a tenth", "The cache skips turns", "Output is cheaper"], "b",
          "21,000 input tokens, 80 % of them the same prefix each turn. LLM 17's prompt caching does the saving."),
@@ -85,12 +85,12 @@ QUIZ = {
           "Nothing: start again"], "b",
          "A careless summary kept the counts and lost 13 of 20 dispute ids; verify the ids survive."),
         ("What is short-term memory in this track?",
-         ["Everything about Asha from past chats", "This task's thread: her message, each step and its result, "
+         ["Everything about John from past chats", "This task's thread: his message, each step and its result, "
           "kept 24 h", "The model's weights", "The prefix cache"], "b",
-         "What she said last year is long-term memory (Lab 6)."),
+         "What he said last year is long-term memory (Lab 6)."),
     ],
     6: [
-        ("Two memories say Asha lives in Pune and in Mumbai. Which does the model see?",
+        ("Two memories say John lives in Pune and in Mumbai. Which does the model see?",
          ["Both", "Only Mumbai: Pune's valid_until has passed", "Only Pune", "Neither"], "b",
          "Time-aware memory filters by validity before scoring, so the model never sees what stopped being true."),
         ("Why blend relevance with freshness and importance?",
@@ -103,16 +103,16 @@ QUIZ = {
          "Cold start: sensible defaults now, and one useful question once the task is done."),
     ],
     7: [
-        ("Asha pastes her card number in the chat. What happens to it?",
+        ("John pastes his card number in the chat. What happens to it?",
          ["Saved as a memory", "Rejected by the sensitive check (it passes the Luhn test): never stored",
           "Saved encrypted", "Sent to the model only"], "b",
          "Validate memory before saving, sensitive check first: card numbers, PINs and passwords are never stored."),
-        ("She gives a new phone number. What happens to the old one?",
+        ("He gives a new phone number. What happens to the old one?",
          ["Overwritten", "Superseded: valid_until is set and it points to the new memory", "Deleted",
           "Both stay current"], "b",
          "Supersede, never overwrite: you can still see what was true and when."),
         ("Why write memories in the background?",
-         ["It's cheaper", "So Asha never waits 1.5 s for them, and a failed memory job can't fail her reply",
+         ["It's cheaper", "So John never waits 1.5 s for them, and a failed memory job can't fail his reply",
           "Models require it", "To avoid validation"], "b",
          "A queue with 24 workers runs at 75 % busy; 13 % of jobs wait, for about 0.03 s on average."),
     ],
@@ -128,7 +128,7 @@ QUIZ = {
         ("PowerCo's agent doesn't answer within 10 s. What does the Disputes agent do?",
          ["Waits forever", "Carries on and marks the check 'pending biller confirmation'", "Cancels the dispute",
           "Retries 10 times"], "b",
-         "A2A tasks can be slow or need input; a timeout with a fallback keeps Asha's task moving."),
+         "A2A tasks can be slow or need input; a timeout with a fallback keeps John's task moving."),
     ],
     9: [
         ("The eval says 87 % vs 86 % on 200 tasks. Is the new version better?",
@@ -144,7 +144,7 @@ QUIZ = {
          "Human in the loop above ₹5,000: about 450 pauses a day, 6 reviewers at peak."),
     ],
     10: [
-        ("Asha's task budget is ≤ 12 s p95 and ≤ 6¢. Which single change breaks the cost budget?",
+        ("John's task budget is ≤ 12 s p95 and ≤ 6¢. Which single change breaks the cost budget?",
          ["Turning off reflection", "Turning off the prompt cache (and running lookups one after another)",
           "Adding the writer", "Checkpoints"], "b",
          "Without the cache the loop alone is 7.5¢, so the task goes over 6¢."),

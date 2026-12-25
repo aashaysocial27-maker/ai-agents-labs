@@ -24,7 +24,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 ## Lab 1
 
-1. Asha asks for her balance. What should handle it?
+1. John asks for his balance. What should handle it?
    - a) A reasoning model
    - b) A person
    - c) The agent
@@ -50,7 +50,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - c) The model notices
    - d) The SMS partner
 
-2. The SMS times out, and the harness retries. How do you avoid texting Asha twice?
+2. The SMS times out, and the harness retries. How do you avoid texting John twice?
    - a) Wait longer
    - b) Send the same idempotency key on the retry
    - c) Never retry
@@ -68,7 +68,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - a) Wraps results as untrusted data and removes the page that gives orders
    - b) Passes it on
    - c) Stops searching the web
-   - d) Asks Asha
+   - d) Asks John
 
 2. 5 agent apps each need 8 bank systems. How many integrations without and with MCP?
    - a) 40 and 13
@@ -84,7 +84,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 ## Lab 4
 
-1. Asha's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?
+1. John's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?
    - a) The cache makes answers shorter
    - b) Each turn re-sends the stable start of the prompt; cached input costs a tenth
    - c) The cache skips turns
@@ -119,12 +119,12 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 3. What is short-term memory in this track?
    - a) The prefix cache
    - b) The model's weights
-   - c) Everything about Asha from past chats
-   - d) This task's thread: her message, each step and its result, kept 24 h
+   - c) Everything about John from past chats
+   - d) This task's thread: his message, each step and its result, kept 24 h
 
 ## Lab 6
 
-1. Two memories say Asha lives in Pune and in Mumbai. Which does the model see?
+1. Two memories say John lives in Pune and in Mumbai. Which does the model see?
    - a) Only Pune
    - b) Only Mumbai: Pune's valid_until has passed
    - c) Neither
@@ -144,13 +144,13 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 ## Lab 7
 
-1. Asha pastes her card number in the chat. What happens to it?
+1. John pastes his card number in the chat. What happens to it?
    - a) Saved encrypted
    - b) Saved as a memory
    - c) Rejected by the sensitive check (it passes the Luhn test): never stored
    - d) Sent to the model only
 
-2. She gives a new phone number. What happens to the old one?
+2. He gives a new phone number. What happens to the old one?
    - a) Superseded: valid_until is set and it points to the new memory
    - b) Both stay current
    - c) Overwritten
@@ -158,7 +158,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 3. Why write memories in the background?
    - a) To avoid validation
-   - b) So Asha never waits 1.5 s for them, and a failed memory job can't fail her reply
+   - b) So John never waits 1.5 s for them, and a failed memory job can't fail his reply
    - c) Models require it
    - d) It's cheaper
 
@@ -204,7 +204,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 ## Lab 10
 
-1. Asha's task budget is ≤ 12 s p95 and ≤ 6¢. Which single change breaks the cost budget?
+1. John's task budget is ≤ 12 s p95 and ≤ 6¢. Which single change breaks the cost budget?
    - a) Turning off reflection
    - b) Adding the writer
    - c) Checkpoints

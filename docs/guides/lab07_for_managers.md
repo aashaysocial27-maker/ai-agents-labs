@@ -4,7 +4,7 @@
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
-Asha pasted her card number in the chat: it is **never stored**. Her new phone number **supersedes** the old one rather than overwriting it. Memory is written in the background so she never waits.
+John pasted his card number in the chat: it is **never stored**. His new phone number **supersedes** the old one rather than overwriting it. Memory is written in the background so he never waits.
 
 ## 1 · Extract and validate (4 min) · concepts 29, 30
 Open **💾 7 · Remember** and click **Remember today's chat**: what was saved and why the rest wasn't.

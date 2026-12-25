@@ -4,13 +4,13 @@
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
-HelpDesk knows 23 things about Asha; a task needs about **three**, and only ones still true. Her old Pune address must never reach the model.
+HelpDesk knows 23 things about John; a task needs about **three**, and only ones still true. His old Pune address must never reach the model.
 
 ## 1 · Top memories (4 min) · concept 25
 Open **🔎 6 · Recall** and click **Recall**: relevance, freshness and importance blended.
 
 ## 2 · Still true? (3 min) · concept 26
-Untick **Time-aware**: both her old and new address come back.
+Untick **Time-aware**: both his old and new address come back.
 
 ## 3 · New customers and old chats (3 min) · concepts 24, 27
 Read the cold-start defaults and the history search, which fuses keyword and meaning rankings.

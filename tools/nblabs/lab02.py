@@ -14,7 +14,7 @@ CELLS = [
 
 A model can't open a dispute. It can only **ask your code** to, in a structured way, and read what comes back. This
 lab is about everything between the ask and the action: tools the model picks correctly, checks before anything runs,
-a plan for broken output, and retries that never text Asha twice.
+a plan for broken output, and retries that never text John twice.
 """),
     concept_header(2),
     md("## Setup"),
@@ -33,7 +33,7 @@ and sends back a **tool_result** with the same id. The model never touches the b
     md(f"""
 ## Part B · Tools the model picks correctly {concept_tag(4)}
 
-The model chooses tools by reading their **names and descriptions**. Ten steps of Asha's task, and two sets of the
+The model chooses tools by reading their **names and descriptions**. Ten steps of John's task, and two sets of the
 same five tools: vague (`lookup`, `do_action`, `get_info`, …) and well designed (`find_debits`, `create_dispute`, …).
 The picker here matches words, a crude stand-in for a model, but it fails the same way a model does.
 """),
@@ -66,7 +66,7 @@ no time.
 
 dispute_key = checks.check_dispute_key(dispute_key)
 # What: Check your function. Why: the workflow below depends on it.
-print(dispute_key(world.CUSTOMER, "T-5532"))   # What: Print Asha's key. Why: see what it looks like.''',
+print(dispute_key(world.CUSTOMER, "T-5532"))   # What: Print John's key. Why: see what it looks like.''',
          '''def dispute_key(customer_id, transaction_id):
     # What: Define the idempotency key for a dispute. Why: if the agent retries, the same dispute mustn't be opened twice.
     raise NotImplementedError   # ✏️ "<customer_id>:<transaction_id>"
@@ -74,7 +74,7 @@ print(dispute_key(world.CUSTOMER, "T-5532"))   # What: Print Asha's key. Why: se
 
 dispute_key = checks.check_dispute_key(dispute_key)
 # What: Check your function. Why: the workflow below depends on it.
-print(dispute_key(world.CUSTOMER, "T-5532"))   # What: Print Asha's key. Why: see what it looks like.'''),
+print(dispute_key(world.CUSTOMER, "T-5532"))   # What: Print John's key. Why: see what it looks like.'''),
     md(f"""
 ## Part D · When the model's output is broken {concept_tag(6)}
 
@@ -89,14 +89,14 @@ stronger model → a safe template. The customer always gets a safe answer.
 
 At 10:20 the SMS gateway **times out after sending the text**: the worst kind, because the harness can't tell. It
 waits (backoff with full jitter) and retries. With the same idempotency key, the gateway sees a repeat; with a new key
-each try, Asha gets two texts.
+each try, John gets two texts.
 """),
     code('''for idem in (True, False):
     # What: Run the workflow with and without an idempotency key. Why: see what happens when a timeout causes a retry.
     w = tooling.workflow(idempotent=idem, sent_before_timeout=True)
     # What: Simulate a text sent just before a timeout. Why: the case where retries cause duplicates.
-    print(f"key {w['idempotency key']:18} texts Asha got: {w['texts Asha got']}")
-    # What: Print how many texts Asha got. Why: duplicates confuse and annoy customers.
+    print(f"key {w['idempotency key']:18} texts John got: {w['texts John got']}")
+    # What: Print how many texts John got. Why: duplicates confuse and annoy customers.
     display(pd.DataFrame(w["log"]))   # What: Show the log. Why: see the retry and its effect.
 print(tooling.failure_rate())   # What: Print how often tool calls fail. Why: shows why retries and keys are needed.'''),
     md("""

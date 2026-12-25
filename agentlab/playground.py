@@ -76,7 +76,7 @@ def tools_view(tool, args_json, idempotent, sent_before_timeout):
     except Exception as e:
         checks = _df([{"error": _err(e)}])
     wf = tooling.workflow(bool(idempotent), bool(sent_before_timeout))
-    info = f"**Texts Asha got: {wf['texts Asha got']}** ({wf['idempotency key']})"
+    info = f"**Texts John got: {wf['texts John got']}** ({wf['idempotency key']})"
     return (_df(tooling.design_compare()), _df(tooling.design_trace()), checks, _df(tooling.validation_table()),
             _df(tooling.repair_ladder()), info, _df(wf.get("log", [])))
 
@@ -171,7 +171,7 @@ def build_ui():
                                                               if m.provider == "claude"]
     with gr.Blocks(title="AI Agents Playground") as demo:
         gr.HTML('<div style="font:700 24px system-ui;margin:4px 0">🤖 AI Agents Playground</div>'
-                '<div style="font:14px system-ui;color:#4b5563">ExampleBank\'s Disputes agent and one task: Asha, '
+                '<div style="font:14px system-ui;color:#4b5563">ExampleBank\'s Disputes agent and one task: John, '
                 '3 Dec, 10:20, "PowerCo took my electricity bill twice." Switch a harness part off and watch what '
                 'breaks. Concepts are numbered as in the AI Agents decks; "LLM n", "RAG n" and "SD n" link back to '
                 'the earlier tracks.</div>')
@@ -197,11 +197,11 @@ def build_ui():
             gr.Markdown(concepts.bridge_table())
 
         with gr.Tab("🌉 0 · From System Design to agents"):
-            gr.Markdown(f"**Lab 0.** Asha's message: *{world.ASHA}*")
+            gr.Markdown(f"**Lab 0.** John's message: *{world.JOHN}*")
             b0 = gr.Button("Answer it vs do it", variant="primary")
             c0 = gr.Dataframe(label="Last track's HelpDesk vs this track's agent", wrap=True)
             r0 = gr.Dataframe(label="Little's law: runs in flight at peak", wrap=True)
-            j0 = gr.Dataframe(label="Asha's task, and the lab that teaches each part", wrap=True)
+            j0 = gr.Dataframe(label="John's task, and the lab that teaches each part", wrap=True)
             w0 = gr.Dataframe(label="What changes from System Design", wrap=True)
             b0.click(bridge_view, None, [c0, r0, j0, w0])
 
@@ -209,7 +209,7 @@ def build_ui():
             gr.HTML(header(1))
             gr.Markdown(back(1, 2))
             with gr.Row():
-                um = gr.Textbox(world.ASHA, label="Customer message", scale=3)
+                um = gr.Textbox(world.JOHN, label="Customer message", scale=3)
                 uc = gr.Checkbox(True, label="Calibrated (temperature scaling)", scale=1)
             ub = gr.Button("Classify and route", variant="primary")
             ui = gr.Markdown()
@@ -271,7 +271,7 @@ def build_ui():
                 lr = gr.Checkbox(True, label="Reflection (18)")
                 ll = gr.Checkbox(True, label="Limits (19)")
                 lbk = gr.Checkbox(False, label="Policy search is down")
-            lb = gr.Button("Run Asha's task", variant="primary")
+            lb = gr.Button("Run John's task", variant="primary")
             li = gr.Markdown()
             lt = gr.Dataframe(label="Think → act → observe (14, 15)", wrap=True)
             ls = gr.Dataframe(label="Summary", wrap=True)
@@ -301,7 +301,7 @@ def build_ui():
             xb = gr.Button("Build the window", variant="primary")
             xi = gr.Markdown()
             with gr.Row():
-                xr = gr.Dataframe(label="Asha's 4th turn, in order", wrap=True)
+                xr = gr.Dataframe(label="John's 4th turn, in order", wrap=True)
                 xcmp = gr.Dataframe(label="Three ways to fill the window", wrap=True)
             xt = gr.Dataframe(label="Short-term memory: the thread turn by turn")
             xcp = gr.Dataframe(label="A 60-step Business task: compaction", wrap=True)
@@ -385,18 +385,18 @@ def build_ui():
             pbtn.click(production_view, [pa, pd_], [ph, pl, pn, pcr, pap, prv, pst, pfw])
 
         with gr.Tab("🏁 Capstone · Your design"):
-            gr.Markdown("Pick your levers. Asha's task budget (≤ 12 s, ≤ 6¢) and the daily plan run on your design.")
+            gr.Markdown("Pick your levers. John's task budget (≤ 12 s, ≤ 6¢) and the daily plan run on your design.")
             cl = gr.CheckboxGroup(LEVERS, value=LEVERS, label="Levers")
             cmd = gr.Number(1_000_000, label="Customer messages a day", precision=0)
             cr = gr.Textbox("", label="Your recommendation, in one sentence")
             cbtn = gr.Button("Evaluate my design", variant="primary")
             co = gr.Markdown()
             with gr.Row():
-                cbud = gr.Dataframe(label="Asha's task, stage by stage", wrap=True)
+                cbud = gr.Dataframe(label="John's task, stage by stage", wrap=True)
                 cpl = gr.Dataframe(label="$ a day", wrap=True)
             cdec = gr.Dataframe(label="Decision register: 43 decisions", wrap=True)
             cbtn.click(design_view, [cl, cmd, cr], [co, cbud, cpl, cdec])
-        gr.Markdown("<sub>ExampleBank, Asha, PowerCo and every number are invented for teaching. The simulators use "
+        gr.Markdown("<sub>ExampleBank, John, PowerCo and every number are invented for teaching. The simulators use "
                     "the decks' illustrative numbers: they show the direction and size of each effect, not "
                     "production measurements.</sub>")
     return demo

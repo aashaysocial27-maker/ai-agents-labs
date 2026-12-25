@@ -12,7 +12,7 @@ CELLS = [
 **Time:** about 55 minutes · **Level:** intermediate to advanced · **Runs:** free, no key needed
 
 Some work is better split: one agent researches and another writes; an orchestrator hands 40 payments to four
-workers; the front desk hands Asha to the Disputes specialist; and PowerCo's **own** agent, in another company,
+workers; the front desk hands John to the Disputes specialist; and PowerCo's **own** agent, in another company,
 confirms the duplicate. This lab builds each, with the guardrail that keeps it safe.
 """),
     concept_header(8),

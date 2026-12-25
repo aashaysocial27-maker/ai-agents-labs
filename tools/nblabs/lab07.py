@@ -12,8 +12,8 @@ CELLS = [
 
 **Time:** about 55 minutes · **Level:** intermediate · **Runs:** free, no key needed
 
-After the reply, HelpDesk decides what to keep from today's chat. Asha gave a new phone number, asked to always be
-texted, said she was annoyed, asked for Hindi replies, and pasted her **card number**. Some of that should be
+After the reply, HelpDesk decides what to keep from today's chat. John gave a new phone number, asked to always be
+texted, said he was annoyed, asked for Hindi replies, and pasted his **card number**. Some of that should be
 remembered, some superseded, and one thing must never be stored.
 """),
     concept_header(7),
@@ -66,8 +66,8 @@ print(s.log)   # What: Print the log. Why: proves the request was respected.''')
     md(f"""
 ## Part D · In the background {concept_tag(32)}
 
-Writing memories takes about 1.5 s (a small model and a database write). In line, Asha would wait for it, and a
-failure would fail her reply. On a queue, she doesn't. At 12 jobs a second, how many workers?
+Writing memories takes about 1.5 s (a small model and a database write). In line, John would wait for it, and a
+failure would fail his reply. On a queue, he doesn't. At 12 jobs a second, how many workers?
 
 **✏️ Exercise 1 · Utilisation.** Busy workers = jobs per second × seconds each (Little's law again); utilisation =
 busy ÷ workers. Write `utilisation(jobs_per_second, seconds_each, workers)`, rounded to 3 places.

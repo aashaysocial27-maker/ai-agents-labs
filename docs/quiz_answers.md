@@ -13,7 +13,7 @@
 
 ## Lab 1
 
-1. Asha asks for her balance. What should handle it?
+1. John asks for his balance. What should handle it?
    **d) Plain code: an API call and a template, no model at all**. Skip the LLM when code answers reliably: 35 % of messages, zero model cost, about 0.1 s.
 
 2. The classifier is 0.72 confident about an intent. With act ≥ 0.85 and ask < 0.60, what happens?
@@ -27,7 +27,7 @@
 1. The model asks to dispute T-5531, the first of the two payments. What stops it?
    **b) Validation in code before the tool runs: the business rule says dispute the later one**. Schema, authorisation and business rules are checked on every call; the error tells the model how to fix it.
 
-2. The SMS times out, and the harness retries. How do you avoid texting Asha twice?
+2. The SMS times out, and the harness retries. How do you avoid texting John twice?
    **b) Send the same idempotency key on the retry**. With the same key the partner sees a repeat and does nothing; a new key each try sent 2 texts.
 
 3. The model's JSON is broken twice in a row. What is the last rung of the fallback ladder?
@@ -46,7 +46,7 @@
 
 ## Lab 4
 
-1. Asha's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?
+1. John's task takes 6 turns. Why does the loop cost 2.96¢ with the prompt cache and 7.5¢ without?
    **b) Each turn re-sends the stable start of the prompt; cached input costs a tenth**. 21,000 input tokens, 80 % of them the same prefix each turn. LLM 17's prompt caching does the saving.
 
 2. The 3 lookups take 0.4, 0.6 and 1.5 s. How long in parallel?
@@ -64,11 +64,11 @@
    **b) Every id the task still needs (every dispute opened)**. A careless summary kept the counts and lost 13 of 20 dispute ids; verify the ids survive.
 
 3. What is short-term memory in this track?
-   **d) This task's thread: her message, each step and its result, kept 24 h**. What she said last year is long-term memory (Lab 6).
+   **d) This task's thread: his message, each step and its result, kept 24 h**. What he said last year is long-term memory (Lab 6).
 
 ## Lab 6
 
-1. Two memories say Asha lives in Pune and in Mumbai. Which does the model see?
+1. Two memories say John lives in Pune and in Mumbai. Which does the model see?
    **b) Only Mumbai: Pune's valid_until has passed**. Time-aware memory filters by validity before scoring, so the model never sees what stopped being true.
 
 2. Why blend relevance with freshness and importance?
@@ -79,14 +79,14 @@
 
 ## Lab 7
 
-1. Asha pastes her card number in the chat. What happens to it?
+1. John pastes his card number in the chat. What happens to it?
    **c) Rejected by the sensitive check (it passes the Luhn test): never stored**. Validate memory before saving, sensitive check first: card numbers, PINs and passwords are never stored.
 
-2. She gives a new phone number. What happens to the old one?
+2. He gives a new phone number. What happens to the old one?
    **a) Superseded: valid_until is set and it points to the new memory**. Supersede, never overwrite: you can still see what was true and when.
 
 3. Why write memories in the background?
-   **b) So Asha never waits 1.5 s for them, and a failed memory job can't fail her reply**. A queue with 24 workers runs at 75 % busy; 13 % of jobs wait, for about 0.03 s on average.
+   **b) So John never waits 1.5 s for them, and a failed memory job can't fail his reply**. A queue with 24 workers runs at 75 % busy; 13 % of jobs wait, for about 0.03 s on average.
 
 ## Lab 8
 
@@ -97,7 +97,7 @@
    **a) Split by id and assert coverage: every id exactly once**. The coverage check catches gaps and overlaps before the orchestrator merges.
 
 3. PowerCo's agent doesn't answer within 10 s. What does the Disputes agent do?
-   **b) Carries on and marks the check 'pending biller confirmation'**. A2A tasks can be slow or need input; a timeout with a fallback keeps Asha's task moving.
+   **b) Carries on and marks the check 'pending biller confirmation'**. A2A tasks can be slow or need input; a timeout with a fallback keeps John's task moving.
 
 ## Lab 9
 
@@ -112,7 +112,7 @@
 
 ## Lab 10
 
-1. Asha's task budget is ≤ 12 s p95 and ≤ 6¢. Which single change breaks the cost budget?
+1. John's task budget is ≤ 12 s p95 and ≤ 6¢. Which single change breaks the cost budget?
    **d) Turning off the prompt cache (and running lookups one after another)**. Without the cache the loop alone is 7.5¢, so the task goes over 6¢.
 
 2. Send every message to the agent instead of routing. What happens to the daily bill?

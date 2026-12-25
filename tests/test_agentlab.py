@@ -56,8 +56,8 @@ def test_exercise_checks_accept_the_reference_and_reject_a_stub():
 
 
 # ------------------------------------------------------------------ Step 1 · understand
-def test_asha_is_routed_to_the_agent_and_calibration_helps():
-    c = understand.classify(world.ASHA)
+def test_john_is_routed_to_the_agent_and_calibration_helps():
+    c = understand.classify(world.JOHN)
     assert (c["intent"], c["band"], c["route"]) == ("dispute.duplicate", "act", "agent")
     rows = {r["classifier"] if "classifier" in r else list(r.values())[0]: r for r in understand.calibration()}
     assert len(rows) == 2
@@ -71,8 +71,8 @@ def test_validation_and_idempotent_retries():
     first, second = tooling.validation_table()[:2]
     assert "T-5531" in first["input"] and first["runs?"] == "no" and first["first failed check"] == "business rules"
     assert "T-5532" in second["input"] and second["runs?"] == "yes"
-    assert tooling.workflow(True, True)["texts Asha got"] == 1
-    assert tooling.workflow(False, True)["texts Asha got"] == 2
+    assert tooling.workflow(True, True)["texts John got"] == 1
+    assert tooling.workflow(False, True)["texts John got"] == 2
     good = [r for r in tooling.design_compare() if r["tools"] == "well designed"][0]
     assert good["right tool"] == "10/10"
 

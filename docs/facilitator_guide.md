@@ -4,7 +4,7 @@ How to run the AI Agents labs with a group: what to set up, three agendas, what 
 get stuck. This is the fourth track, after the [LLM Concepts labs](https://github.com/aashaysocial27-maker/llm-concepts-labs),
 the [RAG Concepts labs](https://github.com/aashaysocial27-maker/rag-concepts-labs) and the
 [AI System Design labs](https://github.com/aashaysocial27-maker/ai-system-design-labs). People who did those will
-recognise the keys, the playground, the spending cap and Asha.
+recognise the keys, the playground, the spending cap and John.
 
 ## Who it's for
 
@@ -70,13 +70,13 @@ through every lab.
 
 | Lab | Open with | The moment |
 |---|---|---|
-| 0 | "Last track answered Asha. Today it fixes her problem." | The trace: turn 3 asked for the wrong payment |
+| 0 | "Last track answered John. Today it fixes his problem." | The trace: turn 3 asked for the wrong payment |
 | 1 | "What's the cheapest agent call?" "The one you don't make." | Calibration: same accuracy, honest confidence |
 | 2 | "The model never touches the bank. It asks." | The SMS retry with and without a key |
 | 3 | "Text from outside is data, not orders." | The forum post's instruction, wrapped and unwrapped |
 | 4 | "An agent is a loop, and every turn re-sends everything." | 25 turns, 32¢, still failed |
 | 5 | "What does the model see?" | The careless summary that forgot 13 disputes |
-| 6 | "Which three things about Asha matter right now?" | Her old Pune address, filtered out |
+| 6 | "Which three things about John matter right now?" | His old Pune address, filtered out |
 | 7 | "What should never be remembered?" | The card number and the Luhn check |
 | 8 | "Every team pattern needs a guardrail." | Split by date: coverage fails |
 | 9 | "The harness is the product." | Rerun without keys: two disputes, two texts |
